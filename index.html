@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <title>SistiCarr S.A.S</title>
+    
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <a href="/"><img src="assets/images/logo.png" alt="SistiCarr S.A.S"></a>
+        </div>
+        <div class="search-container">
+                <input type="text" placeholder="Buscar Producto">
+                <button >
+                    <img src="assets/images/magnify.svg" alt="Buscar" >
+                </button>
+        </div>
+        <div class="language-selector" title="Seleccionar idioma">
+            <select>
+                <option>ES</option>
+                <option>EN</option>
+                <option>FR</option>
+            </select>
+        </div>
+        <a href="pages/lista-deseos.html" class="wish-btn" title="Lista de deseos">
+            <span id="wish">Lista de deseos (0)</span>
+            <img class="imalist" src="assets/images/wish.svg" alt="ListaDeseo" width="20" height="20">
+        </a>
+
+        <a href="pages/carrito.html" class="cart-btn" title="Carrito de compras">
+            <span id="cartcheck">Carrito de compras(0)</span>
+            <img src="assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20">
+        </a>
+
+        <a href="pages/configuracion.html" class="account-btn" title="Mi cuenta">
+            <span>Configuracion</span>
+            <img src="assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+        </a>
+    </header>
+    <nav class="navbar">
+        <div class="navegacion">
+            <a class="serv" href="#" id="menu-toggle">
+                <img  src="assets/images/server.svg" alt="Todo" width="20" height="20">
+                Todo
+            </a>
+            <a href="pages/ofertas.html">Ofertas</a>
+            <a href="pages/carros1.html">Carro 1</a>
+            <a href="pages/carros2.html">Carro 2</a>
+            <a href="pages/pinturas.html">Pintura</a>
+            <a href="pages/repuestos.html">Repuestos</a>
+            <a href="pages/noticias.html">Noticias</a>
+        </div>
+        <div class="Contact">
+            <a href="#"> <i class="fa-solid fa-headset"></i></a>
+            <a href="#"> <i class="fa-solid fa-user-check"></i></a>
+            <a href="#"> <i class="fa-brands fa-square-x-twitter"></i></a>
+            <a href="#"> <i class="fab fa-facebook-f"></i></a>
+            <a href="#"> <i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </nav>
+
+    <!-- Overlay para sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+
+    <section>
+        <div class="swiper-container">
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="assets/images/carsold/ford.jpg" alt="Ford">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="assets/images/carsold/hyundai.jpg" alt="Hyundai">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="assets/images/carsold/hummer.jpg" alt="Hummer">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="assets/images/carsold/jeep.jpg" alt="Jeep">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="assets/images/carsold/jaguar.jpg" alt="Jaguar">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="assets/images/carsold/toyota.jpg" alt="Toyota">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-prev">
+                <i class="bx bx-left-arrow-alt"></i>
+            </div>
+            <div class="swiper-button-next">
+                <i class="bx bx-right-arrow-alt"></i>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".swiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            coverflowEffect: {
+                rotate: 0,
+                stretch: 0,
+                depth: 100,
+                modifier: 4,
+                slideShadows: true,
+            },
+            loop: true,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            keyboard: {
+                enabled: true
+            },
+            mousewheel: {
+                thresholdDelta: 70
+            },
+            breakpoints: {
+                560: {
+                    slidesPerView: 2.5
+                },
+                768: {
+                    slidesPerView: 3
+                },
+                1024: {
+                    slidesPerView: 3
+                }
+            }
+        });
+    </script>
+
+<!-- Barra Lateral -->
+
+    <aside id="sidebar" class="sidebar">
+        <button id="close-btn">&times;</button>
+        <nav>
+            <h2>Hola Cliente</h2> 
+            <a href="/categoria1">Marca de Carros</a>
+            <a href="/categoria2">Repuestos</a>
+            <a href="/categoria3">Modelo</a>
+            <a href="/categoria4">Tipo de Combustible</a>
+            <a href="/categoria5">Año</a>
+            <a href="/categoria6">Precio</a>
+            <a href="/categoria7">Cuidad</a>
+            <a href="/categoria8">Otras Caracteristicas</a>
+            <p>Contáctanos si deseas algo único:</p>
+            <ul>
+                <li>sisticar@gmail.com</li>
+                <li>320 258 2459 </li>    
+            </ul>
+            
+        </nav>
+    </aside>
+
+    <script src="assets/js/script.js"></script>
+
+<!--- card -->
+    <article class="atoland-block">  
+        <h2 class="atoland"><a href="#">Explora Atoland <img src="assets/images/arrow.ato.svg" alt="arrow"></a></h2>
+        <div class="card-container">
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/car1.jpg " alt="Car 1">
+                        <h3>Ford Mustang</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>Descubre la leyenda viva del automovilismo: diseño icónico, potencia inigualable y tecnología moderna.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/car2.jpg " alt="Car 2">
+                        <h3>Renault Captur</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>    
+                        </div>
+                        <p>stilo urbano, comodidad inteligente y tecnología a tu alcance. Perfecto para la ciudad y tus escapadas.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/car3.jpg " alt="Car 3">
+                        <h3>Audi R8</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>potencia pura, diseño elegante y tecnología de alto rendimiento.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/car4.jpg " alt="Car 4">
+                        <h3>Audi e-tron Sportbac</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>Silencioso, futurista y 100% eléctrico. Diseño coupé, tecnología de otro nivel y cero culpa al acelerar.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+        </div>    
+    </article>  
+    <article class="respuesto">  
+        <h2 class="respAtu"><a href="#">Respuestos<img src="assets/images/arrow.ato.svg" alt="arrow"></a></h2>
+        <div class="card-container">
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/equipo.jpg " alt="Equipo de Sonido">
+                        <h3>Better 8D</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>    
+                        </div>
+                        <p>envuelve tu auto en audio 360° con graves profundos y claridad envolvente.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/escape.jpg " alt="escape">
+                        <h3>Tubo de Escape</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>    
+                        </div>
+                        <p>sonido agresivo, mejor rendimiento y salida de gases optimizada.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/llantas.jpg " alt="llantas">
+                        <h3>Llantas de aleación ultralivianas</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>agarre, estilo y rendimiento en cada curva</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/car/manubrio.jpg " alt="manubrio">
+                        <h3>Manubrio deportivo ergonómico</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>control total y comodidad al volante.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+        </div>    
+    </article>  
+    <article class="pinturas-mod">  
+        <h2 class="respAtu"><a href="#">Pinturas<img src="assets/images/arrow.ato.svg" alt="arrow"></a></h2>
+        <div class="card-container">
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/pintura/FerrariMe.png" alt="Pintura 1">
+                        <h3>Pintura Ferrari</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>    
+                        </div>
+                        <p>Brillo deslumbrante y acabado profesional para tu vehículo.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/pintura/AzulM.png" alt="Pintura 2">
+                        <h3>Azul Metálico</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>    
+                        </div>
+                        <p>Color vibrante con reflejos metálicos de alta durabilidad.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/pintura/blacoP.png" alt="Pintura 3">
+                        <h3>Blanco Perla</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>Elegancia pura que resalta los contornos de tu auto.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+            <div class="card">
+                <div class="box box1">
+                    <div class="content">
+                        <img src="assets/images/pintura/camaleonVerde.png" alt="Pintura 4">
+                        <h3>Verde Camaleón</h3>
+                    </div>
+                </div>
+                <div class="box box2">
+                    <div class="content">
+                        <div class="icon">
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car"></i>
+                            <i class="bx bxs-car-half"></i>    
+                        </div>
+                        <p>Efecto de color cambiante según el reflejo de la luz.</p>
+                        <a href="#">Comprar</a>
+                        <a href="#">Caracteristicas</a>
+                    </div>
+                </div>        
+            </div>
+        </div>    
+    </article>
+
+<!--formulario-->
+    
+    <section id="login" class="section-cuenta">
+        <h2>Iniciar Sesión <i class="fa-solid fa-right-to-bracket"></i></h2>
+        <form id="loginForm" method="post" onsubmit="event.preventDefault(); handleLogin(this);">
+            <ul>
+                <li>
+                    <label for="login_correo"><img src="assets/images/iconfor/email.svg" alt="Correo Electrónico"/>Correo Electrónico</label>
+                    <input type="email" id="login_correo" name="correo" placeholder="Ej: 123456@gmail.com" required>
+                </li>
+                <li>
+                    <label for="login_contrasena"><img src="assets/images/iconfor/lock.svg" alt="Contraseña"/>Contraseña</label>
+                    <input type="password" id="login_contrasena" name="contrasena" placeholder="Contraseña" required>
+                </li>
+            </ul>
+            <button type="submit">Ingresar</button>
+        </form>
+    </section>
+
+    <section id="crear" class="section-cuenta">
+        <h2>Crear Cuenta <i class="fa-solid fa-user"></i> </h2>
+        <form id="crearCuenta" method="post">
+            <ul>
+                <div class="form-row">
+                    <li>
+                        <label for="primerNombre"> <img src="assets/images/iconfor/account-edit.svg" alt="Primer Nombre"/>Primer Nombre</label>
+                        <input type="text"  id="primerNombre" name="primerNombre" placeholder="Primer Nombre" required>
+                    </li>
+                    <li>
+                        <label for="segundoNombre"> <img src="assets/images/iconfor/account-edit-2.svg" alt="Segundo Nombre"/>Segundo Nombre</label>
+                        <input type="text" id="segundoNombre" name="segundoNombre" placeholder="Segundo Nombre">
+                    </li> 
+                </div>
+                <li>
+                    <label for="apellidos"> <img src="assets/images/iconfor/card-account.svg" alt="Apellidos"/> Apellidos</label>
+                    <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos" required>
+                </li>
+                <div class="form-row">
+                    <li>
+                        <label for="telefono"> <img src="assets/images/iconfor/phone.svg" alt="Telefono"/>Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3001234567" required>
+                    </li>
+                </div>
+                <li>
+                    <label for="correo"> <img src="assets/images/iconfor/email.svg" alt="Correo Electrónico"/>Correo Electrónico</label>
+                    <input type="email" id="correo" name="correo" placeholder="123456@gmail.com" required>
+                </li>
+                <li>
+                    <label for="contraseña"> <img src="assets/images/iconfor/lock.svg" alt="Contraseña"/>Contraseña</label>
+                    <input type="password" id="contraseña" name="contraseña" placeholder="Contraseña" required>
+                </li>
+                <li>
+                    <label for="ciudad"> <img src="assets/images/iconfor/map.svg" alt="Cuidad de Residencia"/> Ciudad de Residencia</label>
+                    <input type="text" id="ciudad" name="ciudad" placeholder="Ciudad de Residencia" required>
+                </li>
+            </ul>
+            <button type="submit">Crear Cuenta</button>
+        </form>
+    </section>
+
+<!--Pie de pagina-->
+    <footer class="footer">
+        <div  class="container">
+            <div class="footer-row">
+                <div class="footer-links">
+                    <h4>Compañia</h4>
+                    <ul>
+                        <li> <a href="#">Nosotros</a></li>
+                        <li> <a href="#">Nuestros Servicios</a></li>
+                        <li> <a href="#">Politica de privacidad</a></li>
+                        <li> <a href="#">Afiliados</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links"><
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li> <a href="#">Preguntas</a></li>
+                        <li> <a href="#">Compras</a></li>
+                        <li> <a href="#">Envios</a></li>
+                        <li> <a href="#">Estatus de orden</a></li>
+                        <li> <a href="#">Dudas, Inquietudes, Sugerencias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Tienda</h4>
+                    <ul>
+                        <li> <a href="#">Respuestos</a></li>
+                        <li> <a href="#">Carros</a></li>
+                        <li> <a href="#">Sonidos</a></li>
+                        <li> <a href="#">Pomociones</a></li>
+                        <li> <a href="#">Visita todos nuestros Productos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Seguenos</h4>
+                    <div class="redes-sociales">
+                        <a href="#"> <i class="fab fa-facebook-f"></i></a>
+                        <a href="#"> <i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"> <i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"> <i class="fa-brands fa-square-x-twitter"></i></a>
+                        <a href="#"> <i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    
+</body>
+</html>

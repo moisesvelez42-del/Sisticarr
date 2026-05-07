@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas - SistiCarr S.A.S</title>
+    <meta name="description"
+        content="Las mejores ofertas en carros, repuestos y pinturas. Ofertas del día y de la semana con descuentos increíbles.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Buscar Producto">
+            <button><img src="../assets/images/magnify.svg" alt="Buscar"></button>
+        </div>
+        <div class="language-selector"><select>
+                <option>ES</option>
+                <option>EN</option>
+                <option>FR</option>
+            </select></div>
+        <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist"
+                src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+        <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg"
+                alt="CarritoCom" width="20" height="20"></a>
+        <a href="configuracion.html" class="account-btn"><span>Configuracion</span><img src="../assets/images/account.svg" alt="MiCuenta"
+                width="20" height="20"></a>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navegacion">
+            <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="Todo" width="20" height="20">
+                Todo</a>
+            <a href="ofertas.html">Ofertas</a>
+            <a href="carros1.html">Carro 1</a>
+            <a href="carros2.html">Carro 2</a>
+            <a href="pinturas.html">Pintura</a>
+            <a href="repuestos.html">Repuestos</a>
+            <a href="noticias.html">Noticias</a>
+        </div>
+        <div class="Contact">
+            <a href="#"><i class="fa-solid fa-headset"></i></a>
+            <a href="#"><i class="fa-solid fa-user-check"></i></a>
+            <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+        <button id="close-btn">&times;</button>
+        <nav>
+            <h2>Hola Cliente</h2>
+            <a href="#">Marca de Carros</a><a href="#">Repuestos</a><a href="#">Modelo</a>
+            <a href="#">Tipo de Combustible</a><a href="#">Año</a><a href="#">Precio</a>
+            <p>Contáctanos si deseas algo único:</p>
+            <ul>
+                <li>sisticar@gmail.com</li>
+                <li>320 258 2459</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- HERO -->
+    <div class="hero-banner">
+        <h1>🔥 Ofertas Exclusivas SistiCarr</h1>
+        <p>Aprovecha nuestros descuentos del día y de la semana. ¡Tiempo limitado!</p>
+    </div>
+
+    <!-- CONTENIDO -->
+    <main class="page-section">
+
+        <!-- COUNTDOWN -->
+        <div class="timer-box">
+            <h3>⏱️ La oferta del día termina en:</h3>
+            <div class="timer-digits">
+                <div class="timer-unit"><span class="num" id="t-horas">00</span><span class="label">Horas</span></div>
+                <div class="timer-unit"><span class="num" id="t-min">00</span><span class="label">Minutos</span></div>
+                <div class="timer-unit"><span class="num" id="t-seg">00</span><span class="label">Segundos</span></div>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="offers-tabs">
+            <button class="tab-btn active" data-tab="dia">🏷️ Ofertas del Día</button>
+            <button class="tab-btn" data-tab="semana">📅 Ofertas de la Semana</button>
+        </div>
+
+        <!-- OFERTAS DEL DÍA -->
+        <div class="tab-content" id="tab-dia">
+            <h2 class="section-title">Ofertas del Día</h2>
+            <p style="color:#666; margin-bottom:20px;">Válidas únicamente hoy — <strong style="color:#e63946;">12 de
+                    marzo de 2026</strong></p>
+            <div class="product-grid">
+
+                <!-- Oferta 1 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/PerforMax.png" alt="PerforMax"><span
+                            class="offer-discount-badge">-35%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Pastillas de Freno PerforMax Pro</div>
+                        <div class="offer-desc">Pastillas de freno de alto rendimiento para vehículos medianos y
+                            grandes. Reducción de polvo y ruido.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$89.900</span>
+                            <span class="pold">$138.300</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 12 Mar 2026 23:59</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=rep-001&tipo=repuesto" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'rep-001',nombre:'Pastillas de Freno PerforMax Pro',precio:89900,categoria:'Repuestos'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta 2 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/FerrariMetálico.png" alt="FerrariMetálico"><span
+                            class="offer-discount-badge">-20%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Pintura Autocolor Rojo Ferrari Metálico</div>
+                        <div class="offer-desc">Pintura automotriz de base acuosa, acabado metálico brillante. Incluye
+                            endurecedor y diluyente.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$127.200</span>
+                            <span class="pold">$159.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 12 Mar 2026 23:59</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=pin-003&tipo=pintura" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'pin-003',nombre:'Pintura Autocolor Rojo Ferrari',precio:127200,categoria:'Pinturas'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta 3 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/BateríaWillard.png" alt="BateríaWillard"><span
+                            class="offer-discount-badge">-30%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Batería Willard 90 Amp — AGM</div>
+                        <div class="offer-desc">Batería sellada de tecnología AGM, libre de mantenimiento. Compatible
+                            con la mayoría de vehículos nacionales e importados.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$342.000</span>
+                            <span class="pold">$488.500</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 12 Mar 2026 23:59</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=rep-004&tipo=repuesto" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'rep-004',nombre:'Batería Willard 90 Amp AGM',precio:342000,categoria:'Repuestos'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta 4 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/KitFiltros.png" alt="KitFiltros"><span
+                            class="offer-discount-badge">-15%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Kit Filtros Completo — Toyota Corolla 2020</div>
+                        <div class="offer-desc">Kit incluye filtro de aire, filtro de aceite y filtro de combustible
+                            para Toyota Corolla 2018-2022.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$124.650</span>
+                            <span class="pold">$146.600</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 12 Mar 2026 23:59</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=rep-005&tipo=repuesto" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'rep-005',nombre:'Kit Filtros Completo Toyota Corolla',precio:124650,categoria:'Repuestos'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta 5 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/MonroeReflex.png" alt="Monroe Reflex"><span
+                            class="offer-discount-badge">-40%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Amortiguador Monroe Reflex — Par Delantero</div>
+                        <div class="offer-desc">Par de amortiguadores delanteros Monroe Reflex para Chevrolet Spark y
+                            Aveo. Instalación rápida.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$198.000</span>
+                            <span class="pold">$330.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 12 Mar 2026 23:59</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=rep-003&tipo=repuesto" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'rep-003',nombre:'Amortiguadores Monroe Reflex Delanteros',precio:198000,categoria:'Repuestos'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- OFERTAS DE LA SEMANA -->
+        <div class="tab-content hidden" id="tab-semana">
+            <h2 class="section-title">Ofertas de la Semana</h2>
+            <p style="color:#666; margin-bottom:20px;">Válidas del <strong style="color:#e63946;">9 al 15 de marzo de
+                    2026</strong></p>
+            <div class="product-grid">
+
+                <!-- Oferta Semana 1 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/GR-S.png" alt="GR-S"><span
+                            class="offer-discount-badge">-18%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Toyota Corolla GR-S 2025</div>
+                        <div class="offer-desc">Precio especial de semana en la versión GR-S del Corolla 2025. Motor de
+                            1.8L híbrido con garantía extendida.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$89.900.000</span>
+                            <span class="pold">$109.600.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 15 Mar 2026</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=car1-001&tipo=carro_nuevo" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'car1-001',nombre:'Toyota Corolla GR-S 2025',precio:89900000,categoria:'Carros Nuevos'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta Semana 2 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/VelvetCoat.png" alt="VelvetCoat"><span
+                            class="offer-discount-badge">-25%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Pintura VelvetCoat Negro Mate Premium</div>
+                        <div class="offer-desc">Acabado mate premium en negro profundo. Resistente a rayos UV, lavado y
+                            productos químicos.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$161.250</span>
+                            <span class="pold">$215.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 15 Mar 2026</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=pin-002&tipo=pintura" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'pin-002',nombre:'Pintura VelvetCoat Negro Mate',precio:161250,categoria:'Pinturas'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta Semana 3 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/Pack.png" alt="Pack"><span
+                            class="offer-discount-badge">-22%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Pack Mantenimiento Completo Premium</div>
+                        <div class="offer-desc">Incluye filtros de aire y aceite, bujías NGK, aceite 5W-30 sintético 4L
+                            y revisión en taller. Para vehículos 2016-2024.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$311.220</span>
+                            <span class="pold">$399.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 15 Mar 2026</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=rep-006&tipo=repuesto" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'rep-006',nombre:'Pack Mantenimiento Completo Premium',precio:311220,categoria:'Repuestos'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta Semana 4 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/Duster.png" alt="Duster"><span
+                            class="offer-discount-badge">-12%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Renault Duster Intens 2020 (Usado)</div>
+                        <div class="offer-desc">SUV compacto 4x4, 45.000 km, única dueña, excelente estado mecánico y de
+                            carrocería. Revisión técnica al día.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$62.700.000</span>
+                            <span class="pold">$71.250.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 15 Mar 2026</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=car2-003&tipo=carro_usado" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'car2-003',nombre:'Renault Duster Intens 2020',precio:62700000,categoria:'Carros Usados'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+                <!-- Oferta Semana 5 -->
+                <div class="offer-card">
+                    <div class="offer-img"><img src="../assets/images/oferta/Perlada.png" alt="Perlada"><span
+                            class="offer-discount-badge">-28%</span></div>
+                    <div class="offer-body">
+                        <div class="offer-title">Pintura Perlada Blanco Ártico — 1.5L</div>
+                        <div class="offer-desc">Efecto nacarado exclusivo. Base de agua con micropartículas perladas.
+                            Ideal para aplicación profesional con pistola.</div>
+                        <div class="offer-prices">
+                            <span class="pnew">$194.400</span>
+                            <span class="pold">$270.000</span>
+                        </div>
+                        <div class="offer-validity">📅 Válido hasta: 15 Mar 2026</div>
+                    </div>
+                    <div class="offer-footer">
+                        <a href="detalle.html?id=pin-005&tipo=pintura" class="btn-detail">Ver Detalle</a>
+                        <button class="btn-cart"
+                            onclick="addToCart({id:'pin-005',nombre:'Pintura Perlada Blanco Ártico',precio:194400,categoria:'Pinturas'})">🛒
+                            Agregar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-row">
+                <div class="footer-links">
+                    <h4>Compañia</h4>
+                    <ul>
+                        <li><a href="#">Nosotros</a></li>
+                        <li><a href="#">Nuestros Servicios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Preguntas</a></li>
+                        <li><a href="#">Compras</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Tienda</h4>
+                    <ul>
+                        <li><a href="repuestos.html">Repuestos</a></li>
+                        <li><a href="carros1.html">Carros Nuevos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Seguenos</h4>
+                    <div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i
+                                class="fa-brands fa-instagram"></i></a><a href="#"><i
+                                class="fa-brands fa-whatsapp"></i></a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+    <script>
+        // ========== TABS ==========
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                document.getElementById('tab-' + tab).classList.remove('hidden');
+            });
+        });
+
+        // Activar tab por query param
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tipo') === 'semana') {
+            document.querySelector('[data-tab="semana"]').click();
+        }
+
+        // ========== COUNTDOWN hasta medianoche ==========
+        function updateTimer() {
+            const now = new Date();
+            const midnight = new Date(now);
+            midnight.setHours(24, 0, 0, 0);
+            const diff = midnight - now;
+            if (diff <= 0) return;
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('t-horas').textContent = String(h).padStart(2, '0');
+            document.getElementById('t-min').textContent = String(m).padStart(2, '0');
+            document.getElementById('t-seg').textContent = String(s).padStart(2, '0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>

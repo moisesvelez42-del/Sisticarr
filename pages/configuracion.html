@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Mi Cuenta | SistiCarr S.A.S</title>
+    <meta name="description" content="Gestiona tu cuenta, preferencias, direcciones y seguridad en SistiCarr S.A.S">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* Estilos específicos para página de configuración */
+        .config-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .config-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Menú lateral */
+        .config-sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .config-user-info {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+        
+        .config-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1a3d6b, #e63946);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 12px;
+        }
+        
+        .config-user-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f2a4a;
+            margin-bottom: 4px;
+        }
+        
+        .config-user-email {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .config-menu {
+            list-style: none;
+        }
+        
+        .config-menu li {
+            margin-bottom: 4px;
+        }
+        
+        .config-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        
+        .config-menu a:hover,
+        .config-menu a.active {
+            background: #f8f9fa;
+            color: #0f2a4a;
+        }
+        
+        .config-menu a.active {
+            background: #0f2a4a;
+            color: white;
+        }
+        
+        .config-menu i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Contenido principal */
+        .config-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .config-section {
+            display: none;
+        }
+        
+        .config-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .config-section h2 {
+            font-size: 1.5rem;
+            color: #0f2a4a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .config-section .section-desc {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        /* Formularios */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f2a4a;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a3d6b;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Botones */
+        .btn-primary {
+            background: linear-gradient(135deg, #1a3d6b, #0f2a4a);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 61, 107, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: 12px;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .btn-danger {
+            background: #e63946;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        /* Tarjetas de direcciones */
+        .address-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        
+        .address-card.default {
+            border-color: #1a3d6b;
+            background: #f8f9fa;
+        }
+        
+        .address-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1a3d6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .address-title {
+            font-weight: 700;
+            color: #0f2a4a;
+            margin-bottom: 8px;
+            padding-right: 80px;
+        }
+        
+        .address-text {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .address-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .address-actions button {
+            background: none;
+            border: none;
+            color: #1a3d6b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .address-actions button:hover {
+            background: #f0f0f0;
+        }
+        
+        /* Tarjetas de pago */
+        .payment-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .payment-card.default {
+            border-color: #1a3d6b;
+        }
+        
+        .payment-icon {
+            width: 48px;
+            height: 48px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .payment-info {
+            flex: 1;
+        }
+        
+        .payment-name {
+            font-weight: 700;
+            color: #0f2a4a;
+            margin-bottom: 4px;
+        }
+        
+        .payment-detail {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Toggle switches */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .toggle-info h4 {
+            font-size: 1rem;
+            color: #0f2a4a;
+            margin-bottom: 4px;
+        }
+        
+        .toggle-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ccc;
+            border-radius: 28px;
+            transition: 0.3s;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        
+        input:checked + .toggle-slider {
+            background: #1a3d6b;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        /* Pedidos */
+        .order-card {
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .order-info h4 {
+            font-size: 1rem;
+            color: #0f2a4a;
+            margin-bottom: 4px;
+        }
+        
+        .order-date {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .order-status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .order-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .order-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .order-status.shipped {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .order-items {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .order-item-info {
+            font-size: 0.9rem;
+        }
+        
+        .order-item-name {
+            font-weight: 600;
+            color: #0f2a4a;
+        }
+        
+        .order-item-price {
+            color: #e63946;
+            font-weight: 700;
+        }
+        
+        .order-total {
+            text-align: right;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .order-total-label {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .order-total-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0f2a4a;
+        }
+        
+        /* Sección de seguridad */
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .security-icon {
+            width: 48px;
+            height: 48px;
+            background: #e8f4f8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #1a3d6b;
+        }
+        
+        .security-info {
+            flex: 1;
+        }
+        
+        .security-info h4 {
+            font-size: 1rem;
+            color: #0f2a4a;
+            margin-bottom: 4px;
+        }
+        
+        .security-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        .security-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #27ae60;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .config-container {
+                padding: 20px 15px;
+            }
+            
+            .config-content {
+                padding: 24px;
+            }
+            
+            .order-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-container">
+        <a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a>
+    </div>
+    <div class="search-container">
+        <input type="text" placeholder="Buscar Producto">
+        <button><img src="../assets/images/magnify.svg" alt="Buscar"></button>
+    </div>
+    <div class="language-selector" title="Seleccionar idioma">
+        <select><option>ES</option><option>EN</option><option>FR</option></select>
+    </div>
+    <a href="lista-deseos.html" class="wish-btn" title="Lista de deseos">
+        <span id="wish">Lista de deseos (0)</span>
+        <img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20">
+    </a>
+    <a href="carrito.html" class="cart-btn" title="Carrito de compras">
+        <span id="cartcheck">Carrito de compras(0)</span>
+        <img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20">
+    </a>
+    <a href="configuracion.html" class="account-btn active" title="Mi cuenta">
+        <span>Configuracion</span>
+        <img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+    </a>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="todo.html" id="menu-toggle">
+            <img src="../assets/images/server.svg" alt="Todo" width="20" height="20"> Todo
+        </a>
+        <a href="ofertas.html">Ofertas</a>
+        <a href="carros1.html">Carro 1</a>
+        <a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a>
+        <a href="repuestos.html">Repuestos</a>
+    </div>
+    <div class="navegacion nav-right">
+        <a href="noticias.html" class="vender-btn">Vender</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="ayuda.html">Ayuda</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-banner">
+    <h1>⚙️ Configuración de Cuenta</h1>
+    <p>Gestiona tu perfil, preferencias, direcciones y seguridad en un solo lugar.</p>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="config-container">
+    <!-- Menú lateral -->
+    <aside class="config-sidebar" id="config-sidebar">
+        <div class="config-user-info">
+            <div class="config-avatar">👤</div>
+            <div class="config-user-name" id="user-name">Cargando...</div>
+            <div class="config-user-email" id="user-email">---</div>
+            <button id="btn-logout" class="btn-logout" style="margin-top: 12px; background: #e63946; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; width: 100%; justify-content: center;">
+                🚪 Salir de la Cuenta
+            </button>
+        </div>
+        <ul class="config-menu">
+            <li><a href="#" class="active" data-section="perfil"><i class='bx bxs-user'></i> Perfil</a></li>
+            <li><a href="#" data-section="direcciones"><i class='bx bxs-map'></i> Direcciones</a></li>
+            <li><a href="#" data-section="pagos"><i class='bx bxs-credit-card'></i> Métodos de Pago</a></li>
+            <li><a href="#" data-section="pedidos"><i class='bx bxs-package'></i> Mis Pedidos</a></li>
+            <li><a href="#" data-section="notificaciones"><i class='bx bxs-bell'></i> Notificaciones</a></li>
+            <li><a href="#" data-section="seguridad"><i class='bx bxs-shield'></i> Seguridad</a></li>
+            <li><a href="#" data-section="privacidad"><i class='bx bxs-lock-alt'></i> Privacidad</a></li>
+            <li><a href="#" data-section="preferencias"><i class='bx bxs-cog'></i> Preferencias</a></li>
+        </ul>
+    </aside>
+    
+    <!-- Contenido dinámico -->
+    <div class="config-content">
+        <!-- SECCIÓN: PERFIL -->
+        <div class="config-section active" id="perfil">
+            <h2><i class='bx bxs-user'></i> Información Personal</h2>
+            <p class="section-desc">Actualiza tus datos personales y de contacto.</p>
+            
+            <form id="perfil-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="segundo-nombre">Segundo Nombre</label>
+                        <input type="text" id="segundo-nombre" name="segundo-nombre" placeholder="Segundo nombre (opcional)">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apellido">Apellidos</label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Tus apellidos">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+57 300 123 4567">
+                </div>
+
+                <div class="form-group">
+                    <label for="ciudad">Ciudad</label>
+                    <input type="text" id="ciudad" name="ciudad" placeholder="Tu ciudad">
+                </div>
+                
+                <div class="form-group">
+                    <label for="documento">Documento de Identidad</label>
+                    <input type="text" id="documento" name="documento" placeholder="C.C. 1234567890">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha-nacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fecha-nacimiento" name="fecha-nacimiento">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Biografía</label>
+                    <textarea id="bio" name="bio" rows="3" placeholder="Cuéntanos un poco sobre ti..."></textarea>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn-secondary" onclick="restablecerFormulario()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- SECCIÓN: DIRECCIONES -->
+        <div class="config-section" id="direcciones">
+            <h2><i class='bx bxs-map'></i> Direcciones de Envío</h2>
+            <p class="section-desc">Gestiona tus direcciones de entrega para compras.</p>
+            
+            <div id="direcciones-lista"></div>
+            
+            <button class="btn-primary" onclick="mostrarModalDireccion()" style="margin-top: 20px;">
+                <i class='bx bxs-plus-circle'></i> Agregar Nueva Dirección
+            </button>
+        </div>
+        
+        <!-- SECCIÓN: MÉTODOS DE PAGO -->
+        <div class="config-section" id="pagos">
+            <h2><i class='bx bxs-credit-card'></i> Métodos de Pago</h2>
+            <p class="section-desc">Administra tus tarjetas y métodos de pago guardados.</p>
+            
+            <div id="metodos-pago-lista"></div>
+            
+            <button class="btn-primary" onclick="mostrarModalMetodoPago()" style="margin-top: 20px;">
+                <i class='bx bxs-plus-circle'></i> Agregar Método de Pago
+            </button>
+        </div>
+        
+        <!-- SECCIÓN: MIS PEDIDOS -->
+        <div class="config-section" id="pedidos">
+            <h2><i class='bx bxs-package'></i> Historial de Pedidos</h2>
+            <p class="section-desc">Revisa el estado de tus compras y descarga facturas.</p>
+            
+            <div id="historial-pedidos-lista"></div>
+        </div>
+        
+        <!-- SECCIÓN: NOTIFICACIONES -->
+        <div class="config-section" id="notificaciones">
+            <h2><i class='bx bxs-bell'></i> Notificaciones</h2>
+            <p class="section-desc">Personaliza cómo y cuándo quieres recibir notificaciones.</p>
+            
+            <form id="notif-form">
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Promociones y Ofertas</h4>
+                        <p>Recibe alertas sobre descuentos especiales y ofertas del día</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-promociones" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Nuevos Productos</h4>
+                        <p>Notificaciones cuando lleguen nuevos vehículos o repuestos</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-nuevos" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Estado de Pedidos</h4>
+                        <p>Actualizaciones sobre el estado de tus compras</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-pedidos" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Newsletter</h4>
+                        <p>Boletín mensual con noticias del sector automotriz</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-newsletter">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Recordatorios de Mantenimiento</h4>
+                        <p>Alertas para servicios y mantenimiento de tu vehículo</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="notif-mantenimiento" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn-primary">Guardar Preferencias</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- SECCIÓN: SEGURIDAD -->
+        <div class="config-section" id="seguridad">
+            <h2><i class='bx bxs-shield'></i> Seguridad de la Cuenta</h2>
+            <p class="section-desc">Protege tu cuenta con opciones avanzadas de seguridad.</p>
+            
+            <div class="security-item">
+                <div class="security-icon">🔐</div>
+                <div class="security-info">
+                    <h4>Contraseña</h4>
+                    <p id="seguridad-fecha-password">Última actualización: ---</p>
+                </div>
+                <button class="btn-secondary" onclick="cambiarPassword()">Cambiar</button>
+            </div>
+            
+            <div class="security-item">
+                <div class="security-icon">📱</div>
+                <div class="security-info">
+                    <h4>Verificación en Dos Pasos (2FA)</h4>
+                    <p>Añade una capa extra de seguridad a tu cuenta</p>
+                </div>
+                <span id="2fa-status" class="security-status">Desactivado</span>
+            </div>
+            
+            <div class="security-item">
+                <div class="security-icon">🔔</div>
+                <div class="security-info">
+                    <h4>Alertas de Inicio de Sesión</h4>
+                    <p>Recibe notificaciones cuando alguien acceda a tu cuenta</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="alertas-sesion" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            
+            <h3 style="margin-top: 40px; margin-bottom: 20px; color: #e63946;">Zona de Peligro</h3>
+            
+            <div class="security-item" style="border-color: #ffcccc; background: #fff5f5;">
+                <div class="security-icon" style="background: #ffcccc; color: #e63946;">🗑️</div>
+                <div class="security-info">
+                    <h4 style="color: #e63946;">Eliminar Cuenta</h4>
+                    <p>Esta acción no se puede deshacer. Se perderán todos tus datos.</p>
+                </div>
+                <button class="btn-danger" onclick="eliminarCuenta()">Eliminar</button>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN: PRIVACIDAD -->
+        <div class="config-section" id="privacidad">
+            <h2><i class='bx bxs-lock-alt'></i> Privacidad</h2>
+            <p class="section-desc">Controla quién puede ver tu información y cómo se usa.</p>
+            
+            <form id="priv-form">
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Perfil Público</h4>
+                        <p>Permite que otros usuarios vean tu perfil básico</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="priv-perfil">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Historial de Compras Privado</h4>
+                        <p>Oculta tu historial de pedidos de otros usuarios</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="priv-historial" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Cookies de Personalización</h4>
+                        <p>Permite usar cookies para mejorar tu experiencia</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="priv-cookies" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Análisis de Datos</h4>
+                        <p>Comparte datos de uso anónimos para mejorar el servicio</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="priv-analisis" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn-primary">Guardar Configuración</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- SECCIÓN: PREFERENCIAS -->
+        <div class="config-section" id="preferencias">
+            <h2><i class='bx bxs-cog'></i> Preferencias Generales</h2>
+            <p class="section-desc">Personaliza tu experiencia de navegación en SistiCarr.</p>
+            
+            <form id="pref-form">
+                <div class="form-group">
+                    <label for="pref-idioma">Idioma</label>
+                    <select id="pref-idioma" name="idioma">
+                        <option value="es" selected>Español</option>
+                        <option value="en">English</option>
+                        <option value="pt">Português</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pref-moneda">Moneda</label>
+                    <select id="pref-moneda" name="moneda">
+                        <option value="COP" selected>Peso Colombiano (COP)</option>
+                        <option value="USD">Dólar Estadounidense (USD)</option>
+                        <option value="EUR">Euro (EUR)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pref-zona">Zona Horaria</label>
+                    <select id="pref-zona" name="zona-horaria">
+                        <option value="America/Bogota" selected>Bogotá (GMT-5)</option>
+                        <option value="America/Mexico_City">Ciudad de México (GMT-6)</option>
+                        <option value="America/New_York">Nueva York (GMT-5)</option>
+                        <option value="Europe/Madrid">Madrid (GMT+1)</option>
+                    </select>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Modo Oscuro</h4>
+                        <p>Cambia la apariencia de la página a tema oscuro</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="pref-modo-oscuro">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Animaciones</h4>
+                        <p>Habilita efectos visuales y transiciones</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="pref-animaciones" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div class="toggle-group">
+                    <div class="toggle-info">
+                        <h4>Autoguardado</h4>
+                        <p>Guarda automáticamente tu carrito y listas</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="pref-autoguardado" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn-primary">Guardar Preferencias</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+.empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+.empty-state h3 {
+    color: #0f2a4a;
+    margin-bottom: 8px;
+}
+.empty-state p {
+    color: #888;
+    margin-bottom: 20px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+.modal.active {
+    display: flex;
+}
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.modal-header h3 {
+    color: #0f2a4a;
+    margin: 0;
+}
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #888;
+}
+.modal-close:hover {
+    color: #e63946;
+}
+</style>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-row">
+            <div class="footer-links">
+                <h4>Compañia</h4>
+                <ul>
+                    <li><a href="#">Nosotros</a></li>
+                    <li><a href="#">Nuestros Servicios</a></li>
+                    <li><a href="#">Politica de privacidad</a></li>
+                    <li><a href="#">Afiliados</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="#">Preguntas</a></li>
+                    <li><a href="#">Compras</a></li>
+                    <li><a href="#">Envios</a></li>
+                    <li><a href="#">Pago</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Terminos Y Condiciones</h4>
+                <ul>
+                    <li><a href="#">Promesas</a></li>
+                    <li><a href="#">Metas</a></li>
+                    <li><a href="#">Objetivos</a></li>
+                    <li><a href="#">Derechos</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contactos</h4>
+                <div class="social-link">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+if (document.getElementById('config-sidebar')) {
+    initConfiguracion();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinturas Automotrices - SistiCarr S.A.S</title>
+    <meta name="description" content="Pinturas automotrices de alta calidad. Colores sólidos, metálicos, perlados y mate para tu vehículo.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn" title="Mi cuenta">
+        <span>Configuracion</span>
+        <img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+    </a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="#">Por color</a><a href="#">Por acabado</a><a href="#">Por marca</a><a href="#">Por precio</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner">
+    <h1>🎨 Pinturas Automotrices Premium</h1>
+    <p>Dale a tu vehículo el color y el brillo que merece con nuestras pinturas de calidad profesional.</p>
+</div>
+
+<main class="page-section">
+    <div class="filter-bar">
+        <select id="fil-acabado" onchange="filtrarPinturas()">
+            <option value="">Todos los acabados</option>
+            <option>Metálico</option><option>Mate</option><option>Perlado</option><option>Sólido</option><option>Camaleón</option>
+        </select>
+        <select id="fil-pin-precio" onchange="filtrarPinturas()">
+            <option value="">Rango de precio</option>
+            <option value="0-100">Hasta $100.000</option>
+            <option value="100-200">$100.000 - $200.000</option>
+            <option value="200+">Más de $200.000</option>
+        </select>
+        <button class="btn-filter" onclick="limpiarPinturas()">Limpiar</button>
+    </div>
+
+    <h2 class="section-title">Catálogo de Pinturas</h2>
+    <div class="product-grid" id="grid-pinturas">
+
+        <!-- Pintura 1 -->
+        <a href="detalle.html?id=pin-001&tipo=pintura" class="prod-card" data-acabado="Metálico" data-precio="159000">
+            <div class="offer-img"><img src="../assets/images/pintura/FerrariMe.png" alt="FerrariMe"><span class="card-badge"><span class="badge badge-hot">Top</span></span></div>
+            <div class="card-body">
+                <div class="card-title">AutoColor Pro — Rojo Ferrari Metálico</div>
+                <div class="card-subtitle">Acabado metálico brillante · Base acuosa · Incluye endurecedor · 1 litro · Marca: AutoColor Pro</div>
+                <div class="card-price">
+                    <span class="price-current">$159.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-001',nombre:'AutoColor Pro Rojo Ferrari Metálico',precio:159000,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Pintura 2 -->
+        <a href="detalle.html?id=pin-002&tipo=pintura" class="prod-card" data-acabado="Mate" data-precio="215000">
+            <div class="offer-img"><img src="../assets/images/pintura/pintucoat.png" alt="pintucoat"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">VelvetCoat — Negro Mate Premium</div>
+                <div class="card-subtitle">Acabado mate de terciopelo · Resistente UV · No reflectante · 1.5L · Marca: VelvetCoat</div>
+                <div class="card-price">
+                    <span class="price-current">$215.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-002',nombre:'VelvetCoat Negro Mate Premium',precio:215000,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Pintura 3 -->
+        <a href="detalle.html?id=pin-003&tipo=pintura" class="prod-card" data-acabado="Perlado" data-precio="270000">
+            <div class="offer-img"><img src="../assets/images/pintura/blacoP.png" alt="blacoP"><span class="card-badge"><span class="badge badge-sale">Oferta</span></span></div>
+            <div class="card-body">
+                <div class="card-title">PearlShine — Blanco Ártico Perlado</div>
+                <div class="card-subtitle">Micropartículas perladas · Efecto nacarado · Aplicación con pistola · 1.5L · Marca: PearlShine</div>
+                <div class="card-price">
+                    <span class="price-current">$194.400</span>
+                    <span class="price-original">$270.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-003',nombre:'PearlShine Blanco Ártico Perlado',precio:194400,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Pintura 4 -->
+        <a href="detalle.html?id=pin-004&tipo=pintura" class="prod-card" data-acabado="Metálico" data-precio="178000">
+            <div class="offer-img"><img src="../assets/images/pintura/AzulM.png" alt="AzulM"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">ChromeFluid — Azul Océano Metálico</div>
+                <div class="card-subtitle">Tono azul profundo con destellos plateados · Alto brillo · Resistente a lavado · 1L · Marca: ChromeFluid</div>
+                <div class="card-price">
+                    <span class="price-current">$178.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-004',nombre:'ChromeFluid Azul Océano Metálico',precio:178000,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Pintura 5 -->
+        <a href="detalle.html?id=pin-005&tipo=pintura" class="prod-card" data-acabado="Camaleón" data-precio="450000">
+            <div class="offer-img"><img src="../assets/images/pintura/camaleonVerde.png" alt="camaleonVerde"><span class="card-badge"><span class="badge badge-hot">Exclusivo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">ChameleonX — Púrpura/Verde Camaleón</div>
+                <div class="card-subtitle">Efecto camaleón · Cambia de púrpura a verde según el ángulo · Edición limitada · 1L · Marca: ChameleonX</div>
+                <div class="card-price">
+                    <span class="price-current">$450.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-005',nombre:'ChameleonX Púrpura/Verde Camaleón',precio:450000,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Pintura 6 -->
+        <a href="detalle.html?id=pin-006&tipo=pintura" class="prod-card" data-acabado="Sólido" data-precio="85000">
+            <div class="offer-img"><img src="../assets/images/pintura/verdeS.png" alt="verdeS"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">BasePura — Verde Selva Sólido</div>
+                <div class="card-subtitle">Color sólido de alta cobertura · Sin metalizado · Ideal para retoques y carrocerías completas · 1L · Marca: BasePura</div>
+                <div class="card-price">
+                    <span class="price-current">$85.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-006',nombre:'BasePura Verde Selva Sólido',precio:85000,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Pintura 7 -->
+        <a href="detalle.html?id=pin-007&tipo=pintura" class="prod-card" data-acabado="Mate" data-precio="195000">
+            <div class="offer-img"><img src="../assets/images/pintura/cementop.png" alt="cementop"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>     
+            <div class="card-body">
+                <div class="card-title">SandStone — Gris Cemento Mate</div>
+                <div class="card-subtitle">Textura arena · Acabado tipo piedra arenisca · Anti-arañazos · Automoción industrial · 2L · Marca: SandStone</div>
+                <div class="card-price">
+                    <span class="price-current">$195.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'pin-007',nombre:'SandStone Gris Cemento Mate',precio:195000,categoria:'Pinturas'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+    </div>
+    <p id="no-resultados-pinturas" style="display:none; text-align:center; color:#888; padding:40px; font-size:1.1rem;">Sin resultados para los filtros seleccionados. <a href="#" onclick="limpiarPinturas();return false;" style="color:#e63946">Limpiar filtros</a></p>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="repuestos.html">Repuestos</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Envios</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+function filtrarPinturas() {
+    const acabado = document.getElementById('fil-acabado').value;
+    const precio  = document.getElementById('fil-pin-precio').value;
+    const cards = document.querySelectorAll('#grid-pinturas .prod-card');
+    let visibles = 0;
+    cards.forEach(c => {
+        let ok = true;
+        if (acabado && c.dataset.acabado !== acabado) ok = false;
+        if (precio) {
+            const p = parseInt(c.dataset.precio);
+            if (precio === '0-100'   && p > 100000)  ok = false;
+            if (precio === '100-200' && (p < 100000 || p > 200000)) ok = false;
+            if (precio === '200+'    && p < 200000) ok = false;
+        }
+        c.style.display = ok ? 'flex' : 'none';
+        if (ok) visibles++;
+    });
+    document.getElementById('no-resultados-pinturas').style.display = visibles === 0 ? 'block' : 'none';
+}
+function limpiarPinturas() {
+    document.getElementById('fil-acabado').value = '';
+    document.getElementById('fil-pin-precio').value = '';
+    filtrarPinturas();
+}
+</script>
+</body>
+</html>

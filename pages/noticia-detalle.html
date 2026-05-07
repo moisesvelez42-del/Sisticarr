@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticia - SistiCarr S.A.S</title>
+    <meta name="description" content="Artículo completo de noticias del sector automotriz en SistiCarr.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .article-container { max-width: 820px; margin: 50px auto; padding: 0 30px; }
+        .article-hero { width:100%; height:320px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:100px; margin-bottom:32px; background:linear-gradient(135deg,#0f2a4a,#1a3d6b); }
+        .article-meta { font-size:.85rem; color:#999; margin-bottom:16px; display:flex; gap:16px; flex-wrap:wrap; }
+        .article-tag { display:inline-block; padding:4px 14px; border-radius:20px; background:#e63946; color:white; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+        .article-title { font-size:clamp(1.5rem,4vw,2.2rem); font-weight:800; color:#0f2a4a; line-height:1.25; margin-bottom:20px; }
+        .article-body { font-size:1.05rem; color:#444; line-height:1.8; }
+        .article-body p { margin-bottom:1.4em; }
+        .article-body h3 { font-size:1.2rem; font-weight:700; color:#0f2a4a; margin:1.8em 0 .8em; }
+        .article-body blockquote { border-left:4px solid #e63946; padding:14px 20px; background:#fef9f9; border-radius:0 10px 10px 0; margin:1.5em 0; color:#555; font-style:italic; }
+        .share-bar { display:flex; gap:12px; align-items:center; margin-top:40px; padding-top:24px; border-top:2px solid #eee; flex-wrap:wrap; }
+        .share-bar span { font-weight:600; color:#0f2a4a; }
+        .share-btn { padding:10px 20px; border-radius:8px; font-size:.88rem; font-weight:600; text-decoration:none; color:white; transition:opacity .2s; }
+        .share-btn:hover { opacity:.85; }
+        .back-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; background:#0f2a4a; color:white; border-radius:10px; font-weight:600; text-decoration:none; transition:background .25s; margin-bottom:30px; }
+        .back-btn:hover { background:#e63946; }
+        .related-news { background:#f8f9fa; padding:40px; border-radius:20px; margin-top:40px; }
+        .related-news h3 { font-size:1.2rem; font-weight:700; color:#0f2a4a; margin-bottom:20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn"><span>Configuracion</span><img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20"></a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="noticias.html?cat=empresa">Empresa</a><a href="noticias.html?cat=regulaciones">Regulaciones</a><a href="noticias.html?cat=lanzamientos">Lanzamientos</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<main class="article-container">
+    <a href="noticias.html" class="back-btn">← Volver a Noticias</a>
+    <div id="article-content">
+        <div style="text-align:center; padding:80px 0; color:#888;">⏳ Cargando artículo...</div>
+    </div>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="carros1.html">Carros Nuevos</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Contacto</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+const NOTICIAS = {
+  'not-001': {
+    tag: '🏆 Empresa', emoji: '🏆', titulo: 'SistiCarr S.A.S gana el Premio Nacional al Mejor Concesionario 2025',
+    fecha: '5 de marzo de 2026', autor: 'Equipo Editorial SistiCarr', lectura: '5 min',
+    html: `
+      <p>En una emotiva ceremonia celebrada en el Centro de Convenciones de Bogotá el pasado 28 de febrero de 2026, <strong>SistiCarr S.A.S</strong> recibió el galardón al <em>Mejor Concesionario del Año 2025</em> otorgado por la Federación Nacional de Concesionarios Automotrices de Colombia (FENALCO).</p>
+      <blockquote>"Este reconocimiento no es mío ni de los directivos — es de cada uno de los clientes que confió en nosotros y de cada colaborador que puso su corazón en cada venta y servicio." — <strong>Carlos Andrés Salazar, CEO de SistiCarr</strong></blockquote>
+      <h3>Criterios para la premiación</h3>
+      <p>El premio evalúa más de 40 indicadores durante todo el año: satisfacción del cliente (CSAT), transparencia en precios, variedad de inventario, tiempos de respuesta en servicio técnico y desempeño en regulaciones ambientales. SistiCarr obtuvo la puntuación más alta en la categoría de transparencia con <strong>98.4/100 puntos</strong>.</p>
+      <h3>¿Qué significa esto para nuestros clientes?</h3>
+      <p>Este reconocimiento valida nuestro compromiso con la honestidad y la excelencia en el servicio. A partir del 1 de abril de 2026, lanzaremos el programa "<em>SistiCarr Garantía Plus</em>" que extenderá la garantía de todos los vehículos nuevos adquiridos en nuestras sedes a <strong>5 años sin límite de kilómetros</strong>.</p>
+      <p>Además, como celebración, durante marzo de 2026 todos los clientes que adquieran un vehículo recibirán el primer servicio de mantenimiento <strong>completamente gratis</strong>.</p>
+    `
+  },
+  'not-002': {
+    tag: '📢 Empresa', emoji: '🎉', titulo: 'SistiCarr inaugura nueva sede en Medellín con 200 vehículos en exhibición',
+    fecha: '8 de marzo de 2026', autor: 'Redacción SistiCarr', lectura: '3 min',
+    html: `
+      <p>El próximo <strong>20 de marzo de 2026</strong>, SistiCarr abrirá las puertas de su nueva y moderna sucursal ubicada en El Poblado, Medellín. Las instalaciones de más de 4.500 m² albergarán la mayor exhibición de vehículos de la ciudad.</p>
+      <h3>Lo que encontrarás en la nueva sede</h3>
+      <p>La nueva sede contará con <strong>200 vehículos en exhibición</strong> entre modelos nuevos de primera mano y usados certificados. Dispondrá de un taller de servicio técnico con 15 bahías, área especializada de pintura automotriz y zona de concesión con asesores especializados.</p>
+      <blockquote>"Medellín es la segunda ciudad de Colombia en ventas de vehículos y queremos ser la mejor opción para los paisa." — <strong>Directiva SistiCarr</strong></blockquote>
+      <h3>Inauguración con descuentos exclusivos</h3>
+      <p>Durante la semana de inauguración (20-27 de marzo), todos los vehículos usados tendrán un <strong>10% adicional de descuento</strong>. Los primeros 50 clientes que visiten la sede recibirán un kit de limpieza automotriz valorado en $150.000.</p>
+    `
+  },
+  'not-003': {
+    tag: '⚖️ Regulaciones', emoji: '📋', titulo: 'Nueva ley exige cámara trasera obligatoria en todos los vehículos desde 2027',
+    fecha: '6 de marzo de 2026', autor: 'Redacción Jurídica', lectura: '4 min',
+    html: `
+      <p>El <strong>Ministerio de Transporte de Colombia</strong> publicó el Decreto 4521 del 28 de febrero de 2026 que establece que todos los vehículos nuevos que se comercialicen en el territorio nacional a partir del <strong>1 de enero de 2027</strong> deberán contar de fábrica con cámara de reversa de visión trasera.</p>
+      <h3>¿A qué vehículos aplica?</h3>
+      <p>La norma aplica a todos los vehículos particulares de hasta 3.5 toneladas de peso bruto. Los vehículos comerciales pesados (buses, camiones) quedan regulados por una norma complementaria que se publicará en el segundo semestre de 2026.</p>
+      <blockquote>"Esta medida busca reducir los accidentes de reversa que en 2025 causaron 847 incidentes con peatones en zonas urbanas." — <strong>Ministerio de Transporte</strong></blockquote>
+      <h3>¿Qué pasa con vehículos actuales sin cámara?</h3>
+      <p>Los vehículos ya matriculados que no cuenten con cámara trasera <strong>no están obligados</strong> a instalarla bajo esta norma. La regulación aplica únicamente a vehículos nuevos en proceso de importación o fabricación nacional desde 2027. Sin embargo, SistiCarr ofrece instalación de cámaras de reversa desde $180.000 para quienes deseen actualizar su vehículo voluntariamente.</p>
+    `
+  },
+  'not-004': {
+    tag: '🆕 Lanzamiento', emoji: '🚀', titulo: 'Hyundai lanza el IONIQ 9: SUV eléctrico de 7 puestos con 750 km de autonomía',
+    fecha: '4 de marzo de 2026', autor: 'Redacción Automotriz', lectura: '5 min',
+    html: `
+      <p>Hyundai Motor anunció oficialmente la llegada del <strong>IONIQ 9</strong> al mercado latinoamericano para el tercer trimestre de 2026. El SUV eléctrico de 7 puestos y 5 metros de longitud promete convertirse en el referente de la movilidad eléctrica familiar de lujo en Colombia.</p>
+      <h3>Especificaciones técnicas destacadas</h3>
+      <p>El IONIQ 9 está equipado con dos motores eléctricos que producen <strong>422 HP combinados</strong> y un torque de 700 Nm. Su batería de 110.3 kWh ofrece una autonomía de <strong>750 km en ciclo WLTP</strong>, la más alta de cualquier SUV eléctrico de producción en el mercado actual.</p>
+      <blockquote>"El IONIQ 9 no es simplemente un vehículo eléctrico — es una sala de estar sobre ruedas con la mejor tecnología que Hyundai ha producido." — <strong>Jaehoon Chang, President CEO Hyundai Motor</strong></blockquote>
+      <h3>Precio estimado para Colombia</h3>
+      <p>Las versiones de entrada (Standard Range) tendrán un precio estimado de <strong>$280 millones</strong> para el mercado colombiano, sujeto a la tasa de cambio y aranceles vigentes en el momento del lanzamiento. SistiCarr ya tiene lista de espera disponible — ingresa tus datos aquí para ser de los primeros en recibirlo.</p>
+    `
+  },
+  'not-005': {
+    tag: '⚖️ Regulaciones', emoji: '🚦', titulo: 'Pico y Placa en Bogotá cambia a sistema por horarios desde abril de 2026',
+    fecha: '2 de marzo de 2026', autor: 'Redacción Jurídica', lectura: '3 min',
+    html: `
+      <p>La <strong>Secretaría de Movilidad de Bogotá</strong> confirmó que a partir del <strong>1 de abril de 2026</strong> el tradicional sistema de pico y placa por número de dígito de placa será reemplazado por un esquema de restricción por horarios según la zona urbana donde se encuentre el vehículo.</p>
+      <h3>¿Cómo funcionará el nuevo sistema?</h3>
+      <p>El nuevo esquema divide a Bogotá en 4 zonas geográficas (Norte, Sur, Oriente, Occidente). Cada zona tendrá ventanas horarias de restricción diferentes basadas en los patrones de congestión histórica medidos por los sensores de tráfico instalados en 2024.</p>
+      <blockquote>"Este sistema es más justo porque restringe el tráfico donde y cuando realmente hay congestión, no de manera uniforme." — <strong>Secretaría de Movilidad de Bogotá</strong></blockquote>
+      <h3>Excepciones al nuevo pico y placa</h3>
+      <p>Quedan exentos los vehículos eléctricos e híbridos enchufables, vehículos de servicio público, ambulancias, bomberos y policía. También quedan exentos quienes acrediten discapacidad motriz del conductor o pasajero principal.</p>
+    `
+  },
+  'not-006': {
+    tag: '🆕 Lanzamiento', emoji: '⚡', titulo: 'Toyota presenta el Corolla Electric Concept 2026: primer Corolla 100% eléctrico para Colombia',
+    fecha: '28 de febrero de 2026', autor: 'Redacción Automotriz', lectura: '4 min',
+    html: `
+      <p>Toyota Motor Colombia anunció en un evento exclusivo realizado en Bogotá la llegada del <strong>Toyota Corolla Electric</strong> para el tercer trimestre de 2026. Es la primera vez que el modelo más vendido de la historia del automóvil dispondrá de una versión totalmente eléctrica en el mercado local.</p>
+      <h3>Características del Corolla Electric</h3>
+      <p>El Corolla Electric contará con un motor de <strong>218 HP</strong>, batería de 71.4 kWh y autonomía estimada de <strong>520 km</strong> en ciclo WLTP. Incluirá carga rápida de hasta 150 kW (20-80% en 28 minutos) y el sistema Toyota Safety Sense 4.0 con conducción semi-autónoma Nivel 2+.</p>
+      <blockquote>"Traer el Corolla Electric a Colombia es un hito histórico. No hay razón para que el auto más confiable del mundo no sea también el más sostenible." — <strong>David Ospina, Gerente General Toyota Colombia</strong></blockquote>
+      <h3>Precio y disponibilidad en SistiCarr</h3>
+      <p>El precio de lanzamiento estimado es de <strong>$150 millones</strong>. SistiCarr ya gestiona la reserva de los primeros 20 unidades. Los clientes que reserven antes del 30 de mayo recibirán un cargador domiciliario Level 2 (7.4 kW) completamente gratis, valorado en $4.5 millones.</p>
+    `
+  },
+  'not-007': {
+    tag: '📢 Empresa', emoji: '🤝', titulo: 'SistiCarr firma alianza exclusiva con Bridgestone para llantas premium con descuento',
+    fecha: '25 de febrero de 2026', autor: 'Equipo Editorial SistiCarr', lectura: '2 min',
+    html: `
+      <p>SistiCarr anuncia con orgullo la firma de un acuerdo de alianza estratégica exclusiva con <strong>Bridgestone Corporation</strong>, la marca de llantas más grande del mundo, que beneficiará a todos nuestros clientes a partir del 1 de marzo de 2026.</p>
+      <h3>¿Qué incluye la alianza?</h3>
+      <p>Los clientes que adquieran cualquier vehículo nuevo en SistiCarr durante 2026 recibirán automáticamente un <strong>20% de descuento</strong> en llantas Bridgestone, Firestone y Fuzion para ese vehículo. El descuento es aplicable en los 18 puntos de servicio Bridgestone en Colombia.</p>
+      <blockquote>"Bridgestone y SistiCarr comparten los mismos valores: calidad sin compromiso y satisfacción total del cliente." — <strong>Equipo Directivo</strong></blockquote>
+      <h3>Revisiones técnicas gratuitas</h3>
+      <p>Adicionalmente, la alianza incluye <strong>2 revisiones técnicas gratuitas</strong> de llantas en el primer año: calibración de presión, alineación de dirección y rotación de llantas. Esto representa un valor adicional de $180.000 por cliente que SistiCarr asume para garantizar la seguridad en rodadura.</p>
+    `
+  }
+};
+
+const nid = new URLSearchParams(window.location.search).get('id');
+const noticia = NOTICIAS[nid];
+const cont = document.getElementById('article-content');
+
+if (!noticia) {
+    cont.innerHTML = `
+        <div style="text-align:center; padding:80px 20px; color:#888;">
+            <div style="font-size:60px; margin-bottom:16px;">📰</div>
+            <h2 style="color:#0f2a4a;">Artículo no encontrado</h2>
+            <a href="noticias.html" style="display:inline-block;margin-top:20px;padding:12px 24px;background:#e63946;color:white;border-radius:10px;text-decoration:none;font-weight:700;">Ver todas las noticias</a>
+        </div>`;
+} else {
+    document.title = `${noticia.titulo} — SistiCarr S.A.S`;
+    document.getElementById('bc-noticia').textContent = noticia.titulo.slice(0, 50) + '…';
+    cont.innerHTML = `
+        <div class="article-hero">${noticia.emoji}</div>
+        <span class="article-tag">${noticia.tag}</span>
+        <h1 class="article-title">${noticia.titulo}</h1>
+        <div class="article-meta">
+            <span>📅 ${noticia.fecha}</span>
+            <span>✍️ ${noticia.autor}</span>
+            <span>⏱️ ${noticia.lectura} de lectura</span>
+        </div>
+        <div class="article-body">${noticia.html}</div>
+        <div class="share-bar">
+            <span>Compartir:</span>
+            <a href="#" class="share-btn" style="background:#1877f2;">Facebook</a>
+            <a href="#" class="share-btn" style="background:#1da1f2;">Twitter/X</a>
+            <a href="#" class="share-btn" style="background:#25d366;">WhatsApp</a>
+        </div>
+        <div class="related-news">
+            <h3>📰 Más Noticias</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+                ${Object.entries(NOTICIAS).filter(([id])=>id!==nid).slice(0,3)
+                    .map(([id,n])=>`
+                    <a href="noticia-detalle.html?id=${id}" style="padding:16px;background:white;border-radius:12px;text-decoration:none;color:#0f2a4a;box-shadow:0 2px 10px rgba(0,0,0,.07);transition:transform .2s;display:block;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+                        <div style="font-size:28px;margin-bottom:8px;">${n.emoji}</div>
+                        <div style="font-size:.75rem;color:#e63946;font-weight:700;margin-bottom:6px;">${n.tag}</div>
+                        <div style="font-size:.9rem;font-weight:600;line-height:1.3;">${n.titulo}</div>
+                    </a>`).join('')}
+            </div>
+        </div>`;
+}
+</script>
+</body>
+</html>

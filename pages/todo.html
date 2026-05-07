@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo - SistiCarr S.A.S</title>
+    <meta name="description" content="Descubre todo el catálogo de SistiCarr: carros nuevos, usados, pinturas, repuestos y ofertas.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-container">
+        <a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a>
+    </div>
+    <div class="search-container">
+        <input type="text" placeholder="Buscar Producto">
+        <button><img src="../assets/images/magnify.svg" alt="Buscar"></button>
+    </div>
+    <div class="language-selector" title="Seleccionar idioma">
+        <select><option>ES</option><option>EN</option><option>FR</option></select>
+    </div>
+    <a href="lista-deseos.html" class="wish-btn" title="Lista de deseos">
+        <span id="wish">Lista de deseos (0)</span>
+        <img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20">
+    </a>
+    <a href="carrito.html" class="cart-btn" title="Carrito de compras">
+        <span id="cartcheck">Carrito de compras(0)</span>
+        <img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20">
+    </a>
+    <a href="configuracion.html" class="account-btn" title="Mi cuenta">
+        <span>Configuracion</span>
+        <img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+    </a>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle">
+            <img src="../assets/images/server.svg" alt="Todo" width="20" height="20"> Todo
+        </a>
+        <a href="ofertas.html">Ofertas</a>
+        <a href="carros1.html">Carro 1</a>
+        <a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a>
+        <a href="repuestos.html">Repuestos</a>
+        <a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a>
+        <a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav>
+        <h2>Hola Cliente</h2>
+        <a href="#">Marca de Carros</a>
+        <a href="#">Repuestos</a>
+        <a href="#">Modelo</a>
+        <a href="#">Tipo de Combustible</a>
+        <a href="#">Año</a>
+        <a href="#">Precio</a>
+        <a href="#">Ciudad</a>
+        <a href="#">Otras Caracteristicas</a>
+        <p>Contáctanos si deseas algo único:</p>
+        <ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul>
+    </nav>
+</aside>
+
+<!-- HERO -->
+<div class="hero-banner">
+    <h1 id="hero-title">🚗 Descubre Todo en SistiCarr</h1>
+    <p id="hero-description">Tu punto de partida para encontrar carros, repuestos, pinturas, ofertas y mucho más.</p>
+</div>
+
+<!-- SECCIÓN DE RESULTADOS DE BÚSQUEDA -->
+<div id="resultados-busqueda" style="display: none;">
+    <div class="page-section">
+        <div class="product-grid" id="todos-grid"></div>
+    </div>
+</div>
+
+<!-- CONTENIDO PRINCIPAL (solo se muestra si no hay búsqueda) -->
+<main id="contenido-principal" class="page-section">
+
+    <!-- OFERTAS -->
+    <div class="todo-section-card">
+        <h2><span class="icon-sec">🔥</span> Ofertas Especiales</h2>
+        <p style="color:#666; margin-bottom:20px;">Aprovecha las mejores promociones del día y de la semana. Precios reducidos por tiempo limitado.</p>
+        <div class="todo-mini-grid">
+            <a href="ofertas.html?tipo=dia" class="todo-mini-card">
+                <div class="mini-icon">🏷️</div>
+                <div class="mini-name">Ofertas del Día</div>
+                <div class="mini-desc">Hasta 40% de descuento hoy</div>
+            </a>
+            <a href="ofertas.html?tipo=semana" class="todo-mini-card">
+                <div class="mini-icon">📅</div>
+                <div class="mini-name">Ofertas de la Semana</div>
+                <div class="mini-desc">Selección especial semanal</div>
+            </a>
+            <a href="ofertas.html" class="todo-mini-card">
+                <div class="mini-icon">⚡</div>
+                <div class="mini-name">Ver Todas las Ofertas</div>
+                <div class="mini-desc">Catálogo completo</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- CARROS NUEVOS -->
+    <div class="todo-section-card">
+        <h2><span class="icon-sec">🚘</span> Carros de Primera Mano (Nuevos)</h2>
+        <p style="color:#666; margin-bottom:20px;">Vehículos nuevos directamente de concesionario, con garantía oficial de fábrica.</p>
+        <div class="todo-mini-grid">
+            <a href="carros1.html?marca=toyota" class="todo-mini-card">
+                <div class="mini-icon">🇯🇵</div>
+                <div class="mini-name">Toyota</div>
+                <div class="mini-desc">Corolla, Fortuner, RAV4</div>
+            </a>
+            <a href="carros1.html?marca=ford" class="todo-mini-card">
+                <div class="mini-icon">🦅</div>
+                <div class="mini-name">Ford</div>
+                <div class="mini-desc">Mustang, Explorer, EcoSport</div>
+            </a>
+            <a href="carros1.html?marca=renault" class="todo-mini-card">
+                <div class="mini-icon">🇫🇷</div>
+                <div class="mini-name">Renault</div>
+                <div class="mini-desc">Captur, Duster, Logan</div>
+            </a>
+            <a href="carros1.html?marca=hyundai" class="todo-mini-card">
+                <div class="mini-icon">🇰🇷</div>
+                <div class="mini-name">Hyundai</div>
+                <div class="mini-desc">Tucson, i20, Santa Fe</div>
+            </a>
+            <a href="carros1.html" class="todo-mini-card">
+                <div class="mini-icon">🆕</div>
+                <div class="mini-name">Ver Todos los Nuevos</div>
+                <div class="mini-desc">Catálogo completo</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- CARROS USADOS -->
+    <div class="todo-section-card">
+        <h2><span class="icon-sec">🚗</span> Carros Usados y en Buen Estado</h2>
+        <p style="color:#666; margin-bottom:20px;">Vehículos verificados, con historial completo y en excelentes condiciones para ti.</p>
+        <div class="todo-mini-grid">
+            <a href="carros2.html?tipo=sedan" class="todo-mini-card">
+                <div class="mini-icon">🚙</div>
+                <div class="mini-name">Sedán</div>
+                <div class="mini-desc">Comodidad urbana</div>
+            </a>
+            <a href="carros2.html?tipo=suv" class="todo-mini-card">
+                <div class="mini-icon">🚐</div>
+                <div class="mini-name">SUV / 4x4</div>
+                <div class="mini-desc">Para todo terreno</div>
+            </a>
+            <a href="carros2.html?tipo=deportivo" class="todo-mini-card">
+                <div class="mini-icon">🏎️</div>
+                <div class="mini-name">Deportivos</div>
+                <div class="mini-desc">Velocidad y adrenalina</div>
+            </a>
+            <a href="carros2.html" class="todo-mini-card">
+                <div class="mini-icon">🔍</div>
+                <div class="mini-name">Ver Todos los Usados</div>
+                <div class="mini-desc">Más de 30 vehículos</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- PINTURAS -->
+    <div class="todo-section-card">
+        <h2><span class="icon-sec">🎨</span> Pinturas Automotrices</h2>
+        <p style="color:#666; margin-bottom:20px;">Renueva tu vehículo con los mejores acabados. Colores sólidos, metálicos, perlados y mate.</p>
+        <div class="todo-mini-grid">
+            <a href="pinturas.html?tipo=metalica" class="todo-mini-card">
+                <div class="mini-icon">✨</div>
+                <div class="mini-name">Metálicas</div>
+                <div class="mini-desc">Brillantes y elegantes</div>
+            </a>
+            <a href="pinturas.html?tipo=mate" class="todo-mini-card">
+                <div class="mini-icon">🪣</div>
+                <div class="mini-name">Acabado Mate</div>
+                <div class="mini-desc">Modernas y exclusivas</div>
+            </a>
+            <a href="pinturas.html?tipo=perlada" class="todo-mini-card">
+                <div class="mini-icon">💎</div>
+                <div class="mini-name">Perladas</div>
+                <div class="mini-desc">Efecto nacarado premium</div>
+            </a>
+            <a href="pinturas.html" class="todo-mini-card">
+                <div class="mini-icon">🖌️</div>
+                <div class="mini-name">Toda la Gama</div>
+                <div class="mini-desc">+50 colores disponibles</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- REPUESTOS -->
+    <div class="todo-section-card">
+        <h2><span class="icon-sec">🔧</span> Repuestos y Accesorios</h2>
+        <p style="color:#666; margin-bottom:20px;">Piezas originales y de alta calidad para mantener tu vehículo en perfectas condiciones.</p>
+        <div class="todo-mini-grid">
+            <a href="repuestos.html?cat=frenos" class="todo-mini-card">
+                <div class="mini-icon">🛑</div>
+                <div class="mini-name">Sistema de Frenos</div>
+                <div class="mini-desc">Pastillas, discos, líquido</div>
+            </a>
+            <a href="repuestos.html?cat=motor" class="todo-mini-card">
+                <div class="mini-icon">⚙️</div>
+                <div class="mini-name">Motor y Filtros</div>
+                <div class="mini-desc">Filtros aire, aceite, bujías</div>
+            </a>
+            <a href="repuestos.html?cat=electrico" class="todo-mini-card">
+                <div class="mini-icon">⚡</div>
+                <div class="mini-name">Sistema Eléctrico</div>
+                <div class="mini-desc">Baterías, alternadores</div>
+            </a>
+            <a href="repuestos.html?cat=suspension" class="todo-mini-card">
+                <div class="mini-icon">🌀</div>
+                <div class="mini-name">Suspensión</div>
+                <div class="mini-desc">Amortiguadores, muelles</div>
+            </a>
+            <a href="repuestos.html" class="todo-mini-card">
+                <div class="mini-icon">🛒</div>
+                <div class="mini-name">Ver Todo</div>
+                <div class="mini-desc">Catálogo completo</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- NOTICIAS -->
+    <div class="todo-section-card">
+        <h2><span class="icon-sec">📰</span> Noticias y Novedades</h2>
+        <p style="color:#666; margin-bottom:20px;">Mantente informado sobre el sector automotriz, regulaciones y los últimos lanzamientos.</p>
+        <div class="todo-mini-grid">
+            <a href="noticias.html?cat=empresa" class="todo-mini-card">
+                <div class="mini-icon">🏢</div>
+                <div class="mini-name">Noticias de Empresa</div>
+                <div class="mini-desc">Logros y eventos</div>
+            </a>
+            <a href="noticias.html?cat=regulaciones" class="todo-mini-card">
+                <div class="mini-icon">📋</div>
+                <div class="mini-name">Regulaciones de Tránsito</div>
+                <div class="mini-desc">Cambios en la ley</div>
+            </a>
+            <a href="noticias.html?cat=lanzamientos" class="todo-mini-card">
+                <div class="mini-icon">🚀</div>
+                <div class="mini-name">Lanzamientos</div>
+                <div class="mini-desc">Nuevos modelos 2025</div>
+            </a>
+            <a href="noticias.html" class="todo-mini-card">
+                <div class="mini-icon">📖</div>
+                <div class="mini-name">Todas las Noticias</div>
+                <div class="mini-desc">Artículos completos</div>
+            </a>
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-row">
+            <div class="footer-links">
+                <h4>Compañia</h4>
+                <ul>
+                    <li><a href="#">Nosotros</a></li>
+                    <li><a href="#">Nuestros Servicios</a></li>
+                    <li><a href="#">Politica de privacidad</a></li>
+                    <li><a href="#">Afiliados</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="#">Preguntas</a></li>
+                    <li><a href="#">Compras</a></li>
+                    <li><a href="#">Envios</a></li>
+                    <li><a href="#">Estatus de orden</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="repuestos.html">Repuestos</a></li>
+                    <li><a href="carros1.html">Carros Nuevos</a></li>
+                    <li><a href="ofertas.html">Promociones</a></li>
+                    <li><a href="pinturas.html">Pinturas</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Seguenos</h4>
+                <div class="redes-sociales">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/script.js"></script>
+<script src="../assets/js/productos-data.js"></script>
+<script>
+// Función de búsqueda
+function realizarBusqueda() {
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get('buscar');
+    
+    if (!query) return;
+    
+    // Actualizar el campo de búsqueda con el término buscado
+    const searchInput = document.querySelector('.search-container input');
+    if (searchInput) {
+        searchInput.value = query;
+    }
+    
+    // Actualizar título y descripción del hero
+    const heroTitle = document.getElementById('hero-title');
+    const heroDesc = document.getElementById('hero-description');
+    if (heroTitle) heroTitle.textContent = `🔍 Resultados para "${query}"`;
+    if (heroDesc) heroDesc.textContent = `Mostrando todos los productos que coinciden con tu búsqueda`;
+    
+    // Ocultar contenido principal y mostrar resultados de búsqueda
+    const contenidoPrincipal = document.getElementById('contenido-principal');
+    const resultadosBusqueda = document.getElementById('resultados-busqueda');
+    if (contenidoPrincipal) contenidoPrincipal.style.display = 'none';
+    if (resultadosBusqueda) resultadosBusqueda.style.display = 'block';
+    
+    // Buscar productos que coincidan
+    const resultados = Object.entries(PRODUCTOS).filter(([id, producto]) => {
+        const searchTerm = query.toLowerCase();
+        return producto.nombre.toLowerCase().includes(searchTerm) ||
+               producto.categoria.toLowerCase().includes(searchTerm) ||
+               (producto.descripcionDetallada && producto.descripcionDetallada.toLowerCase().includes(searchTerm));
+    });
+    
+    // Mostrar resultados
+    mostrarResultados(resultados, query);
+}
+
+function mostrarResultados(resultados, query) {
+    const grid = document.querySelector('#todos-grid');
+    if (!grid) return;
+    
+    if (resultados.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #888;">
+                <div style="font-size: 60px; margin-bottom: 20px;">🔍</div>
+                <h3 style="font-size: 1.5rem; color: #0f2a4a; margin-bottom: 12px;">No se encontraron resultados</h3>
+                <p>No hay productos que coincidan con "<strong>${query}</strong>"</p>
+                <a href="todo.html" style="display: inline-block; margin-top: 20px; padding: 12px 28px; background: #e63946; color: white; border-radius: 10px; text-decoration: none; font-weight: 700;">Ver todo el catálogo</a>
+            </div>
+        `;
+        return;
+    }
+    
+    grid.innerHTML = resultados.map(([id, producto]) => `
+        <a href="detalle.html?id=${id}" class="prod-card">
+            <div class="card-img">
+                ${producto.imagen ? `<img src="${producto.imagen}" alt="${producto.nombre}" style="width:100%; height:100%; object-fit:cover;">` : `<div style="background:${producto.gradiente}; height:100%; display:flex; align-items:center; justify-content:center; font-size:60px;">${producto.emoji}</div>`}
+            </div>
+            <div class="card-body">
+                <div class="card-title">${producto.nombre}</div>
+                <div class="card-subtitle">${producto.categoria}</div>
+                <div class="card-price">
+                    <span class="price-current">$${producto.precio.toLocaleString('es-CO')}</span>
+                    ${producto.precioOriginal ? `<span class="price-original">$${producto.precioOriginal.toLocaleString('es-CO')}</span>` : ''}
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick='event.preventDefault();addToCart({id:"${id}",nombre:"${producto.nombre}",precio:${producto.precio},categoria:"${producto.categoria}"})'>🛒</button>
+            </div>
+        </a>
+    `).join('');
+}
+
+// Ejecutar búsqueda cuando la página cargue
+document.addEventListener('DOMContentLoaded', () => {
+    realizarBusqueda();
+});
+</script>
+</body>
+</html>

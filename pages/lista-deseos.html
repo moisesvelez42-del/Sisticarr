@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Deseos - SistiCarr S.A.S</title>
+    <meta name="description" content="Tu lista de deseos en SistiCarr. Productos guardados para comprar después.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn"><span>Configuracion</span><img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20"></a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="carros1.html">Carros Nuevos</a><a href="carros2.html">Carros Usados</a><a href="pinturas.html">Pinturas</a><a href="repuestos.html">Repuestos</a><a href="ofertas.html">Ofertas</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner" style="background: linear-gradient(135deg, #6d1a3e, #c0392b); padding: 30px 40px; margin-bottom: 0;">
+    <h1 style="font-size:1.8rem;">❤️ Mi Lista de Deseos</h1>
+    <p>Productos que te gustaron y quieres comprar más adelante. Agrégalos al carrito cuando estés listo.</p>
+</div>
+
+<div class="wish-page-wrap">
+
+    <!-- TOOLBAR -->
+    <div class="wish-toolbar" id="wish-toolbar" style="display:none;">
+        <h2>❤️ Mis Productos Guardados <span class="count-pill" id="wish-count-title">0</span></h2>
+        <div class="wish-toolbar-right">
+            <button class="btn-add-all-cart" onclick="agregarTodosAlCarrito()">🛒 Agregar todos al carrito</button>
+            <button class="btn-clear-all-wish" onclick="vaciarLista()">🗑️ Vaciar lista</button>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="wish-grid" id="wish-grid">
+        <!-- Relleno por JS -->
+    </div>
+
+    <!-- BANNER DESCUBRIR MÁS -->
+    <div class="wish-banner" id="wish-discover-banner">
+        <div>
+            <h3>🔍 ¿Buscas algo más?</h3>
+            <p>Explora nuestro catálogo completo de vehículos, pinturas y repuestos.</p>
+        </div>
+        <a href="todo.html">Ver todo el catálogo →</a>
+    </div>
+</div>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="carros1.html">Carros Nuevos</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Devoluciones</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+
+const CATEGORIA_EMOJI = {
+    'Carros Nuevos': '🚗', 'Carros Usados': '🚙',
+    'Pinturas': '🎨', 'Repuestos': '🔧', 'Ofertas': '🏷️'
+};
+function fmtP(n) { return '$' + parseInt(n).toLocaleString('es-CO'); }
+
+async function renderWishlist() {
+    const res = await apiCall('get_wishlist');
+    if (!res.exito && res.mensaje && res.mensaje.includes('sesión')) {
+        const grid = document.getElementById('wish-grid');
+        if(grid) grid.innerHTML = `<div class="wish-empty" style="grid-column:1/-1;"><h3>Debes iniciar sesión para ver tus favoritos</h3><a href="../index.html#login" class="btn-continue-shopping">Inicia Sesión</a></div>`;
+        return;
+    }
+    const wish = res.items || [];
+    const grid = document.getElementById('wish-grid');
+    const toolbar = document.getElementById('wish-toolbar');
+    const countPill = document.getElementById('wish-count-title');
+    const badge = document.getElementById('wish');
+
+    if (countPill) countPill.textContent = wish.length;
+    if (badge) badge.textContent = `Lista de deseos (${wish.length})`;
+
+    if (wish.length === 0) {
+        toolbar.style.display = 'none';
+        grid.innerHTML = `
+            <div class="wish-empty" style="grid-column:1/-1;">
+                <div class="empty-icon">💔</div>
+                <h3>Tu lista de deseos está vacía</h3>
+                <p>Cuando encuentres un producto que te guste, haz clic en <strong>❤️ Lista de Deseos</strong> para guardarlo aquí y comprarlo cuando quieras.</p>
+                <a href="todo.html" class="btn-continue-shopping">🛍️ Explorar Catálogo</a>
+            </div>`;
+        return;
+    }
+
+    toolbar.style.display = 'flex';
+    grid.innerHTML = wish.map(item => {
+        const emoji = CATEGORIA_EMOJI[item.categoria] || '📦';
+        const detailUrl = item.id ? `detalle.html?id=${item.id}` : '#';
+        return `
+        <div class="wish-card" id="wc-${item.id}">
+            <button class="btn-wish-remove" title="Quitar de la lista" onclick="quitarDeDeseos('${item.id}')">✕</button>
+            <div class="wish-card-img">${emoji}</div>
+            <div class="wish-card-body">
+                <div class="wish-card-cat">${item.categoria || ''}</div>
+                <div class="wish-card-name">${item.nombre}</div>
+                <div class="wish-card-price">${fmtP(item.precio || 0)}</div>
+                <div class="wish-card-date">❤️ Guardado en tu lista</div>
+            </div>
+            <div class="wish-card-footer">
+                <button class="btn-wish-to-cart" onclick="moverAlCarrito('${item.id}')">
+                    🛒 Agregar al Carrito
+                </button>
+                <a href="${detailUrl}" class="btn-wish-detail">Ver Detalle →</a>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+window.quitarDeDeseos = async function(id) {
+    await apiCall('remove_wishlist', { producto_id: id });
+    renderWishlist();
+};
+
+window.moverAlCarrito = async function(id) {
+    await apiCall('add_cart', { producto_id: id, cantidad: 1 });
+    await quitarDeDeseos(id);
+};
+
+window.agregarTodosAlCarrito = async function() {
+    const res = await apiCall('get_wishlist');
+    const wish = res.items || [];
+    if (wish.length === 0) return;
+    for(let item of wish) {
+        await apiCall('add_cart', { producto_id: item.id, cantidad: 1 });
+        await apiCall('remove_wishlist', { producto_id: item.id });
+    }
+    renderWishlist();
+    showNotification("Productos agregados al carrito");
+};
+
+window.vaciarLista = async function() {
+    if (!await showConfirm('¿Deseas vaciar toda tu lista de deseos?')) return;
+    const res = await apiCall('clear_wishlist');
+    const wish = res.items || [];
+    for(let item of wish) {
+        await apiCall('remove_wishlist', { producto_id: item.id });
+    }
+    renderWishlist();
+};
+
+document.addEventListener('DOMContentLoaded', () => { setTimeout(renderWishlist, 200); });
+
+</script>
+</body>
+</html>

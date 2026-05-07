@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - SistiCarr S.A.S</title>
+    <meta name="description" content="Tu carrito de compras en SistiCarr S.A.S. Revisa y gestiona los productos seleccionados.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn"><span>Configuracion</span><img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20"></a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="carros1.html">Carros Nuevos</a><a href="carros2.html">Carros Usados</a><a href="pinturas.html">Pinturas</a><a href="repuestos.html">Repuestos</a><a href="ofertas.html">Ofertas</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner" style="background: linear-gradient(135deg, #0f2a4a, #1a3d6b); padding: 15px 24px; margin-bottom: 0;">
+    <h1 style="font-size:1.8rem;">🛒 Tu Carrito de Compras</h1>
+    <p>Revisa los productos seleccionados antes de proceder con tu pedido.</p>
+</div>
+
+<div class="cart-page-wrap">
+    <!-- Panel izquierdo: lista de productos -->
+    <div>
+        <div class="cart-items-panel">
+            <h2>🛒 Productos en tu Carrito <span id="cart-count-title" style="background:#e63946; color:white; padding:2px 10px; border-radius:20px; font-size:.85rem;">0</span></h2>
+            <div id="cart-items-list">
+                <!-- Se rellena por JS -->
+            </div>
+            <div class="cart-footer-bar" id="cart-footer" style="display:none;">
+                <button class="btn-clear-cart" onclick="limpiarCarrito()">🗑️ Vaciar carrito</button>
+                <a href="todo.html" class="btn-continue-shopping">← Seguir comprando</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel derecho: resumen y pago -->
+    <div>
+        <div class="cart-summary-panel" id="cart-summary-panel" style="display:none;">
+            <h2>📋 Resumen del Pedido</h2>
+            <div class="summary-body">
+                <div class="summary-row">
+                    <span>Subtotal (<span id="sum-qty">0</span> productos)</span>
+                    <span id="sum-subtotal">$0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Descuentos</span>
+                    <span class="val-green" id="sum-desc">$0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío</span>
+                    <span id="sum-envio" class="val-green">Gratis 🎉</span>
+                </div>
+                <div class="summary-row">
+                    <span>IVA (19%)</span>
+                    <span id="sum-iva">$0</span>
+                </div>
+                <div class="coupon-row">
+                    <input type="text" id="coupon-input" placeholder="Código de descuento">
+                    <button onclick="aplicarCupon()">Aplicar</button>
+                </div>
+                <div class="summary-row total">
+                    <span>TOTAL</span>
+                    <span class="val-red" id="sum-total">$0</span>
+                </div>
+                <button class="btn-checkout" id="btn-checkout" onclick="mostrarModalCheckout()">
+                    💳 Proceder al Pago
+                </button>
+                <div class="security-badges">
+                    <span class="sec-badge"><i class="fas fa-lock"></i> Pago Seguro</span>
+                    <span class="sec-badge"><i class="fas fa-shield-halved"></i> Datos Protegidos</span>
+                    <span class="sec-badge"><i class="fas fa-rotate-left"></i> Devolución Fácil</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHECKOUT 4 PASOS -->
+<div class="modal-overlay" id="modal-checkout">
+    <div class="modal-box" style="max-width: 600px; width: 90%;">
+        <!-- PASO 1: Confirmación -->
+        <div id="checkout-step-1" class="checkout-step">
+            <div class="modal-icon">🛒</div>
+            <h2>Confirmar Pedido</h2>
+            <p>¿Estás listo para iniciar el proceso de pago seguro por tu total de <strong id="checkout-total-str"></strong>?</p>
+            <div class="modal-btns">
+                <button class="modal-btn modal-btn-secondary" onclick="cerrarModalCheckout()">Revisar aún</button>
+                <button class="modal-btn modal-btn-primary" onclick="mostrarPasoCheckout(2)">✅ Sí, confirmar</button>
+            </div>
+        </div>
+
+        <!-- PASO 2: Selección de Dirección -->
+        <div id="checkout-step-2" class="checkout-step" style="display:none; text-align: left;">
+            <h2><i class="bx bxs-map"></i> Selecciona tu Dirección</h2>
+            <div id="checkout-direcciones-list" style="max-height: 250px; overflow-y: auto; margin: 15px 0;">
+                <!-- Dinámico -->
+            </div>
+            <div class="modal-btns">
+                <button class="modal-btn modal-btn-secondary" onclick="mostrarPasoCheckout(1)">Atrás</button>
+                <button class="modal-btn modal-btn-primary" id="btn-continuar-pago" disabled onclick="mostrarPasoCheckout(3)">Continuar al Pago</button>
+            </div>
+        </div>
+
+        <!-- PASO 3: Selección de Método de Pago -->
+        <div id="checkout-step-3" class="checkout-step" style="display:none; text-align: left;">
+            <h2><i class="bx bxs-credit-card"></i> Selecciona Método de Pago</h2>
+            <div id="checkout-metodos-list" style="max-height: 250px; overflow-y: auto; margin: 15px 0;">
+                <!-- Dinámico -->
+            </div>
+            <div class="modal-btns">
+                <button class="modal-btn modal-btn-secondary" onclick="mostrarPasoCheckout(2)">Atrás</button>
+                <button class="modal-btn modal-btn-primary" id="btn-finalizar-compra" disabled onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </div>
+
+        <!-- PASO 4: Procesando / Éxito -->
+        <div id="checkout-step-4" class="checkout-step" style="display:none;">
+            <div id="checkout-loading">
+                <div class="modal-icon" style="animation: spin 2s linear infinite;">⏳</div>
+                <h2>Procesando tu pago...</h2>
+                <p>Por favor no cierres esta ventana.</p>
+            </div>
+            <div id="checkout-success" style="display:none;">
+                <div class="modal-icon">🎉</div>
+                <h2>¡Compra Exitosa!</h2>
+                <p>Tu orden <strong id="numero-pedido-exito"></strong> ha sido procesada correctamente.</p>
+                <div class="modal-btns">
+                    <a href="../index.html" class="modal-btn modal-btn-secondary">Volver al Inicio</a>
+                    <a href="configuracion.html" class="modal-btn modal-btn-primary">Ver Mis Pedidos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.checkout-list-item {
+    border: 2px solid #eee; padding: 15px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s;
+}
+.checkout-list-item:hover { border-color: #1a3d6b; background: #f8f9fa; }
+.checkout-list-item.selected { border-color: #1a3d6b; background: #e8f4f8; }
+.checkout-list-item input[type="radio"] { margin-right: 10px; }
+</style>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="carros1.html">Carros Nuevos</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Devoluciones</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+</body>
+</html>

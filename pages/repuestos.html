@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos - SistiCarr S.A.S</title>
+    <meta name="description" content="Repuestos y accesorios para tu vehículo. Pastillas de freno, filtros, baterías, amortiguadores y mucho más.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn" title="Mi cuenta">
+        <span>Configuracion</span>
+        <img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+    </a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="#">Frenos</a><a href="#">Motor</a><a href="#">Suspensión</a><a href="#">Eléctrico</a><a href="#">Filtros</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner">
+    <h1>🔧 Repuestos y Accesorios</h1>
+    <p>Piezas originales y de alta calidad para mantener tu vehículo en perfectas condiciones.</p>
+</div>
+
+<main class="page-section">
+    <div class="filter-bar">
+        <select id="fil-cat" onchange="filtrarRep()">
+            <option value="">Todas las categorías</option>
+            <option value="frenos">Frenos</option>
+            <option value="motor">Motor y Filtros</option>
+            <option value="suspension">Suspensión</option>
+            <option value="electrico">Sistema Eléctrico</option>
+            <option value="transmision">Transmisión</option>
+        </select>
+        <select id="fil-rep-precio" onchange="filtrarRep()">
+            <option value="">Precio</option>
+            <option value="0-100">Hasta $100.000</option>
+            <option value="100-300">$100.000 - $300.000</option>
+            <option value="300-600">$300.000 - $600.000</option>
+            <option value="600+">Más de $600.000</option>
+        </select>
+        <button class="btn-filter" onclick="limpiarRep()">Limpiar</button>
+    </div>
+
+    <h2 class="section-title">Catálogo de Repuestos</h2>
+    <div class="product-grid" id="grid-repuestos">
+
+        <!-- Repuesto 1 -->
+        <a href="detalle.html?id=rep-001&tipo=repuesto" class="prod-card" data-cat="frenos" data-precio="89900">
+            <div class="offer-img"><img src="../assets/images/repuestos/pastillasF.png" alt="pastillasF"><span class="card-badge"><span class="badge badge-sale">Oferta</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Pastillas de Freno PerforMax Pro</div>
+                <div class="card-subtitle">Frenos · Compatible: Renault Logan, Sandero, Duster 2015-2023 · Baja emisión de polvo</div>
+                <div class="card-price">
+                    <span class="price-current">$89.900</span>
+                    <span class="price-original">$138.300</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-001',nombre:'Pastillas de Freno PerforMax Pro',precio:89900,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 2 -->
+        <a href="detalle.html?id=rep-002&tipo=repuesto" class="prod-card" data-cat="motor" data-precio="45000">
+            <div class="offer-img"><img src="../assets/images/repuestos/FiltroA.png" alt="FiltroA"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Filtro de Aire K&amp;N Performance</div>
+                <div class="card-subtitle">Motor · Compatible: Toyota Corolla, Hilux, Fortuner 2018-2025 · Aumenta potencia +5%</div>
+                <div class="card-price">
+                    <span class="price-current">$45.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-002',nombre:'Filtro de Aire K&N Performance',precio:45000,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 3 -->
+        <a href="detalle.html?id=rep-003&tipo=repuesto" class="prod-card" data-cat="suspension" data-precio="330000">
+            <div class="offer-img"><img src="../assets/images/repuestos/Amortiguadores.png" alt="Amortiguadores"><span class="card-badge"><span class="badge badge-hot">Par</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Amortiguadores Monroe Reflex — Delanteros</div>
+                <div class="card-subtitle">Suspensión · Par delantero · Compatible: Chevrolet Spark, Aveo 2010-2022 · Instalación rápida</div>
+                <div class="card-price">
+                    <span class="price-current">$198.000</span>
+                    <span class="price-original">$330.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-003',nombre:'Amortiguadores Monroe Reflex Delanteros',precio:198000,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 4 -->
+        <a href="detalle.html?id=rep-004&tipo=repuesto" class="prod-card" data-cat="electrico" data-precio="488500">
+            <div class="offer-img"><img src="../assets/images/repuestos/bateria.png" alt="Batería"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Batería Willard 90 Amp AGM</div>
+                <div class="card-subtitle">Eléctrico · Sellada sin mantenimiento · Universal: Toyota, Hyundai, Ford, Renault · 24 meses garantía</div>
+                <div class="card-price">
+                    <span class="price-current">$342.000</span>
+                    <span class="price-original">$488.500</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-004',nombre:'Batería Willard 90 Amp AGM',precio:342000,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 5 -->
+        <a href="detalle.html?id=rep-005&tipo=repuesto" class="prod-card" data-cat="motor" data-precio="146600">
+            <div class="offer-img"><img src="../assets/images/repuestos/kitF.png" alt="KitF"></div>
+            <div class="card-body">
+                <div class="card-title">Kit Filtros Completo — Toyota Corolla</div>
+                <div class="card-subtitle">Motor · Filtro aire + aceite + combustible · Compatible: Toyota Corolla 2018-2022 · OEM quality</div>
+                <div class="card-price">
+                    <span class="price-current">$124.650</span>
+                    <span class="price-original">$146.600</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-005',nombre:'Kit Filtros Completo Toyota Corolla',precio:124650,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 6 -->
+        <a href="detalle.html?id=rep-006&tipo=repuesto" class="prod-card" data-cat="motor" data-precio="399000">
+            <div class="offer-img"><img src="../assets/images/repuestos/kitMa.png" alt="kitMa"><span class="card-badge"><span class="badge badge-hot">Kit</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Pack Mantenimiento Completo Premium</div>
+                <div class="card-subtitle">Motor · Filtros + Bujías NGK + Aceite 5W-30 4L + revisión en taller · Vehículos 2016-2024</div>
+                <div class="card-price">
+                    <span class="price-current">$311.220</span>
+                    <span class="price-original">$399.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-006',nombre:'Pack Mantenimiento Completo Premium',precio:311220,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 7 -->
+        <a href="detalle.html?id=rep-007&tipo=repuesto" class="prod-card" data-cat="transmision" data-precio="850000">
+            <div class="offer-img"><img src="../assets/images/repuestos/embriage.png" alt="embriage"></div>
+            <div class="card-body">
+                <div class="card-title">Kit Embrague Originale — Ford EcoSport</div>
+                <div class="card-subtitle">Transmisión · Disco + Plato + Collarín · Compatible: Ford EcoSport 1.5L 2017-2023 · OEM</div>
+                <div class="card-price">
+                    <span class="price-current">$850.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-007',nombre:'Kit Embrague Originale Ford EcoSport',precio:850000,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Repuesto 8 -->
+        <a href="detalle.html?id=rep-008&tipo=repuesto" class="prod-card" data-cat="frenos" data-precio="280000">
+            <div class="offer-img"><img src="../assets/images/repuestos/frenoBombo.png" alt="frenoBombo"></div>
+            <div class="card-body">
+                <div class="card-title">Discos de Freno Brembo Sport — Par</div>
+                <div class="card-subtitle">Frenos · Par trasero ventilado · Compatible: Mazda 3, CX-5 2019-2024 · Ranurado performance</div>
+                <div class="card-price">
+                    <span class="price-current">$280.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'rep-008',nombre:'Discos Brembo Sport Par Trasero',precio:280000,categoria:'Repuestos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+    </div>
+    <p id="no-resultados-repuestos" style="display:none; text-align:center; color:#888; padding:40px; font-size:1.1rem;">Sin resultados para los filtros seleccionados. <a href="#" onclick="limpiarRep();return false;" style="color:#e63946">Limpiar filtros</a></p>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="pinturas.html">Pinturas</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Garantías</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+function filtrarRep() {
+    const cat   = document.getElementById('fil-cat').value;
+    const prec  = document.getElementById('fil-rep-precio').value;
+    const cards = document.querySelectorAll('#grid-repuestos .prod-card');
+    let visibles = 0;
+    cards.forEach(c => {
+        let ok = true;
+        if (cat && c.dataset.cat !== cat) ok = false;
+        if (prec) {
+            const p = parseInt(c.dataset.precio);
+            if (prec === '0-100'   && p > 100000)  ok = false;
+            if (prec === '100-300' && (p < 100000 || p > 300000)) ok = false;
+            if (prec === '300-600' && (p < 300000 || p > 600000)) ok = false;
+            if (prec === '600+'    && p < 600000) ok = false;
+        }
+        c.style.display = ok ? 'flex' : 'none';
+        if (ok) visibles++;
+    });
+    document.getElementById('no-resultados-repuestos').style.display = visibles === 0 ? 'block' : 'none';
+}
+function limpiarRep() {
+    document.getElementById('fil-cat').value = '';
+    document.getElementById('fil-rep-precio').value = '';
+    filtrarRep();
+}
+</script>
+</body>
+</html>

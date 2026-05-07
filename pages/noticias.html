@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias - SistiCarr S.A.S</title>
+    <meta name="description" content="Noticias del sector automotriz, regulaciones de tránsito, lanzamientos de nuevos modelos y novedades de SistiCarr.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn"><span>Configuracion</span><img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20"></a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="noticias.html?cat=empresa">Empresa</a><a href="noticias.html?cat=regulaciones">Regulaciones</a><a href="noticias.html?cat=lanzamientos">Lanzamientos</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner">
+    <h1>📰 Noticias y Novedades</h1>
+    <p>Mantente informado sobre el mundo automotriz, nuevas regulaciones y los últimos lanzamientos.</p>
+</div>
+
+<main class="page-section">
+
+    <!-- FILTRO TABS DE NOTICIAS -->
+    <div class="offers-tabs" style="margin-bottom:20px;">
+        <button class="tab-btn active" data-ntab="todas">📰 Todas</button>
+        <button class="tab-btn" data-ntab="empresa">🏢 Empresa</button>
+        <button class="tab-btn" data-ntab="regulaciones">📋 Regulaciones</button>
+        <button class="tab-btn" data-ntab="lanzamientos">🚀 Lanzamientos</button>
+    </div>
+
+    <!-- NOTICIA DESTACADA -->
+    <div class="todo-section-card" style="background:linear-gradient(135deg,#0f2a4a,#1a3d6b); color:white; padding:40px; margin-bottom:30px;">
+        <div style="display:flex; gap:30px; flex-wrap:wrap; align-items:center;">
+            <div style="font-size:100px; flex-shrink:0;">🏆</div>
+            <div style="flex:1; min-width:250px;">
+                <span style="background:#e63946; color:white; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700; text-transform:uppercase;">Destacado · Empresa</span>
+                <h2 style="font-size:1.6rem; font-weight:800; margin:12px 0 10px; color:white;">SistiCarr S.A.S gana el Premio Nacional al Mejor Concesionario 2025</h2>
+                <p style="opacity:0.85; line-height:1.6; margin-bottom:16px;">En una ceremonia celebrada en Bogotá, SistiCarr fue galardonada como el mejor concesionario del año por su servicio al cliente, transparencia en precios y variedad de inventario. Este logro representa el trabajo de más de 5 años de dedicación.</p>
+                <span style="opacity:0.65; font-size:13px;">📅 5 de marzo de 2026 · Por: Equipo Editorial SistiCarr</span><br>
+                <a href="noticia-detalle.html?id=not-001" style="display:inline-block; margin-top:15px; padding:10px 24px; background:#e63946; color:white; border-radius:8px; font-weight:700; text-decoration:none;">Leer más →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRID DE NOTICIAS -->
+    <div class="news-grid" id="news-grid">
+
+        <!-- Noticia 1 - Empresa -->
+        <article class="news-card" data-cat="empresa">
+            <div class="news-img">🎉</div>
+            <div class="news-body">
+                <div class="news-tag">📢 Empresa</div>
+                <h3 class="news-title">SistiCarr inaugura nueva sede en Medellín con 200 vehículos en exhibición</h3>
+                <p class="news-summary">Nuestra nueva sucursal en El Poblado abrirá el próximo 20 de marzo de 2026 con más de 200 vehículos nuevos y usados, taller de servicio técnico y área de pintura especializada.</p>
+                <div class="news-meta">📅 8 de marzo de 2026 · 3 min lectura</div>
+                <a href="noticia-detalle.html?id=not-002" class="btn-readmore">Leer más →</a>
+            </div>
+        </article>
+
+        <!-- Noticia 2 - Regulaciones -->
+        <article class="news-card" data-cat="regulaciones">
+            <div class="news-img">📋</div>
+            <div class="news-body">
+                <div class="news-tag">⚖️ Regulaciones</div>
+                <h3 class="news-title">Nueva ley de tránsito exige cámara trasera obligatoria en todos los vehículos desde 2027</h3>
+                <p class="news-summary">El Ministerio de Transporte de Colombia anunció que a partir del 1 de enero de 2027, todos los vehículos nuevos que ingresen al país deberán contar con cámara de reversa de fábrica como equipo de seguridad mínimo.</p>
+                <div class="news-meta">📅 6 de marzo de 2026 · 4 min lectura</div>
+                <a href="noticia-detalle.html?id=not-003" class="btn-readmore">Leer más →</a>
+            </div>
+        </article>
+
+        <!-- Noticia 3 - Lanzamientos -->
+        <article class="news-card" data-cat="lanzamientos">
+            <div class="news-img">🚀</div>
+            <div class="news-body">
+                <div class="news-tag">🆕 Lanzamiento</div>
+                <h3 class="news-title">Hyundai lanza el IONIQ 9, el SUV eléctrico más grande de Corea con autonomía de 750 km</h3>
+                <p class="news-summary">Hyundai presentó oficialmente el IONIQ 9 para el mercado latinoamericano. El SUV eléctrico de siete puestos promete 750 km de autonomía, carga ultrarrápida y tecnología de conducción autónoma nivel 3.</p>
+                <div class="news-meta">📅 4 de marzo de 2026 · 5 min lectura</div>
+                <a href="noticia-detalle.html?id=not-004" class="btn-readmore">Leer más →</a>
+            </div>
+        </article>
+
+        <!-- Noticia 4 - Regulaciones -->
+        <article class="news-card" data-cat="regulaciones">
+            <div class="news-img">🚦</div>
+            <div class="news-body">
+                <div class="news-tag">⚖️ Regulaciones</div>
+                <h3 class="news-title">Pico y Placa en Bogotá cambia a sistema por horarios desde abril: ¿qué debes saber?</h3>
+                <p class="news-summary">La Secretaría de Movilidad de Bogotá confirmó que desde el 1 de abril de 2026 el pico y placa pasará de restringir placas por dígito a restricciones por horario según zona urbana, lo que afecta a más de 1.8 millones de vehículos.</p>
+                <div class="news-meta">📅 2 de marzo de 2026 · 3 min lectura</div>
+                <a href="noticia-detalle.html?id=not-005" class="btn-readmore">Leer más →</a>
+            </div>
+        </article>
+
+        <!-- Noticia 5 - Lanzamientos -->
+        <article class="news-card" data-cat="lanzamientos">
+            <div class="news-img">⚡</div>
+            <div class="news-body">
+                <div class="news-tag">🆕 Lanzamiento</div>
+                <h3 class="news-title">Toyota presenta el Corolla Electric Concept 2026: primer Corolla 100% eléctrico para Colombia</h3>
+                <p class="news-summary">Toyota Motor Colombia anunció la llegada para el tercer trimestre de 2026 del Toyota Corolla Electric, con motor de 218 HP, autonomía de 520 km y precio estimado de $150 millones en el mercado local.</p>
+                <div class="news-meta">📅 28 de febrero de 2026 · 4 min lectura</div>
+                <a href="noticia-detalle.html?id=not-006" class="btn-readmore">Leer más →</a>
+            </div>
+        </article>
+
+        <!-- Noticia 6 - Empresa -->
+        <article class="news-card" data-cat="empresa">
+            <div class="news-img">🤝</div>
+            <div class="news-body">
+                <div class="news-tag">📢 Empresa</div>
+                <h3 class="news-title">SistiCarr firma alianza exclusiva con Bridgestone para ofrecer llantas premium con descuento</h3>
+                <p class="news-summary">A partir de este mes, clientes de SistiCarr que adquieran un vehículo nuevo recibirán un 20% de descuento en llantas Bridgestone. La alianza también incluye revisiones técnicas gratuitas durante el primer año.</p>
+                <div class="news-meta">📅 25 de febrero de 2026 · 2 min lectura</div>
+                <a href="noticia-detalle.html?id=not-007" class="btn-readmore">Leer más →</a>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="carros1.html">Carros Nuevos</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Contacto</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+// Tabs de noticias
+document.querySelectorAll('[data-ntab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ntab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.ntab;
+        document.querySelectorAll('#news-grid article').forEach(card => {
+            const show = cat === 'todas' || card.dataset.cat === cat;
+            card.style.display = show ? 'flex' : 'none';
+        });
+    });
+});
+
+// Activar tab por query param
+const catParam = new URLSearchParams(window.location.search).get('cat');
+if (catParam) {
+    const btn = document.querySelector(`[data-ntab="${catParam}"]`);
+    if (btn) btn.click();
+}
+</script>
+</body>
+</html>

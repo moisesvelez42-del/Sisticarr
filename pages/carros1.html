@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carros Nuevos - SistiCarr S.A.S</title>
+    <meta name="description" content="Catálogo de carros nuevos de primera mano en SistiCarr. Los mejores modelos con garantía de fábrica.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn" title="Mi cuenta">
+        <span>Configuracion</span>
+        <img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+    </a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="#">Marca de Carros</a><a href="#">Modelo</a><a href="#">Tipo de Combustible</a><a href="#">Año</a><a href="#">Precio</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner">
+    <h1>🚘 Carros de Primera Mano</h1>
+    <p>Vehículos 0 km con garantía de fábrica, las mejores marcas al mejor precio.</p>
+</div>
+
+<main class="page-section">
+    <!-- FILTROS -->
+    <div class="filter-bar">
+        <select id="fil-marca" onchange="filtrarCarros()">
+            <option value="">Todas las marcas</option>
+            <option>Toyota</option><option>Ford</option><option>Renault</option><option>Hyundai</option><option>Mazda</option>
+        </select>
+        <select id="fil-combustible" onchange="filtrarCarros()">
+            <option value="">Tipo de combustible</option>
+            <option>Gasolina</option><option>Diésel</option><option>Híbrido</option><option>Eléctrico</option>
+        </select>
+        <select id="fil-precio" onchange="filtrarCarros()">
+            <option value="">Rango de precio</option>
+            <option value="0-60">Hasta $60 millones</option>
+            <option value="60-100">$60M - $100M</option>
+            <option value="100-200">$100M - $200M</option>
+            <option value="200+">Más de $200M</option>
+        </select>
+        <button class="btn-filter" onclick="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+
+    <h2 class="section-title">Vehículos Nuevos Disponibles</h2>
+    <div class="product-grid" id="grid-carros1">
+
+        <!-- Carro 1 -->
+        <a href="detalle.html?id=car1-001&tipo=carro_nuevo" class="prod-card" data-marca="Toyota" data-combustible="Híbrido" data-precio="89900000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/Corolla.png" alt="Corolla"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Toyota Corolla GR-S 2025</div>
+                <div class="card-subtitle">Motor 1.8L híbrido · 4 puertas · Color: Gris Platino / Blanco / Rojo · Tracción delantera</div>
+                <div class="card-price">
+                    <span class="price-current">$89.900.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-001',nombre:'Toyota Corolla GR-S 2025',precio:89900000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Carro 2 -->
+        <a href="detalle.html?id=car1-002&tipo=carro_nuevo" class="prod-card" data-marca="Ford" data-combustible="Gasolina" data-precio="185000000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/Mustang.png" alt="Mustang"><span class="card-badge"><span class="badge badge-new">Top Ventas</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Ford Mustang GT 5.0 V8 2025</div>
+                <div class="card-subtitle">Motor V8 5.0L · 450 HP · Transmisión manual 6 vel. · Deportivo · Rojo / Negro</div>
+                <div class="card-price">
+                    <span class="price-current">$185.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-002',nombre:'Ford Mustang GT 5.0 V8 2025',precio:185000000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Carro 3 -->
+        <a href="detalle.html?id=car1-003&tipo=carro_nuevo" class="prod-card" data-marca="Renault" data-combustible="Gasolina" data-precio="68500000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/DusterI.png" alt="DusterI"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Renault Duster Intens 4x4 2025</div>
+                <div class="card-subtitle">Motor 1.3L Turbo · 156 HP · Tracción 4WD · SUV compacto · 5 colores disponibles</div>
+                <div class="card-price">
+                    <span class="price-current">$68.500.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-003',nombre:'Renault Duster Intens 4x4 2025',precio:68500000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Carro 4 -->
+        <a href="detalle.html?id=car1-004&tipo=carro_nuevo" class="prod-card" data-marca="Hyundai" data-combustible="Gasolina" data-precio="112000000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/Tucson.png" alt="Tucson"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Hyundai Tucson N-Line 2025</div>
+                <div class="card-subtitle">Motor 1.6L Turbo · 177 HP · SUV mediano · Cámara 360° · Pantalla 10.25"</div>
+                <div class="card-price">
+                    <span class="price-current">$112.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-004',nombre:'Hyundai Tucson N-Line 2025',precio:112000000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Carro 5 -->
+        <a href="detalle.html?id=car1-005&tipo=carro_nuevo" class="prod-card" data-marca="Mazda" data-combustible="Gasolina" data-precio="148000000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/Touring.png" alt="Touring"><span class="card-badge"><span class="badge badge-hot">Premium</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Mazda CX-60 Grand Touring 2025</div>
+                <div class="card-subtitle">Motor 2.5L · 256 HP · SUV premium · Cuero Nappa · Bose Sound · AWD</div>
+                <div class="card-price">
+                    <span class="price-current">$148.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-005',nombre:'Mazda CX-60 Grand Touring 2025',precio:148000000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Carro 6 -->
+        <a href="detalle.html?id=car1-006&tipo=carro_nuevo" class="prod-card" data-marca="Hyundai" data-combustible="Eléctrico" data-precio="219000000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/IONIQ.png" alt="IONIQ"><span class="card-badge"><span class="badge badge-sale">Eléctrico</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Hyundai IONIQ 6 SE Long Range 2025</div>
+                <div class="card-subtitle">100% Eléctrico · 320 HP · Autonomía 614 km · Carga rápida 800V · AWD</div>
+                <div class="card-price">
+                    <span class="price-current">$219.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-006',nombre:'Hyundai IONIQ 6 SE Long Range 2025',precio:219000000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+        <!-- Carro 7 -->
+        <a href="detalle.html?id=car1-007&tipo=carro_nuevo" class="prod-card" data-marca="Toyota" data-combustible="Diésel" data-precio="265000000">
+            <div class="offer-img"><img src="../assets/images/carnuevos/Land.png" alt="Land"><span class="card-badge"><span class="badge badge-new">Nuevo</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Toyota Land Cruiser GX 200 2025</div>
+                <div class="card-subtitle">Motor Diésel V6 3.3L Twin-Turbo · 309 HP · 7 pasajeros · 4x4 Full time</div>
+                <div class="card-price">
+                    <span class="price-current">$265.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car1-007',nombre:'Toyota Land Cruiser GX 200 2025',precio:265000000,categoria:'Carros Nuevos'})">🛒 Agregar</button>
+            </div>
+        </a>
+
+    </div>
+    <p id="no-resultados" style="display:none; text-align:center; color:#888; padding:40px; font-size:1.1rem;">Sin resultados para los filtros seleccionados. <a href="#" onclick="limpiarFiltros();return false;" style="color:#e63946">Limpiar filtros</a></p>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container"><div class="footer-row">
+        <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Nuestros Servicios</a></li></ul></div>
+        <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Compras</a></li></ul></div>
+        <div class="footer-links"><h4>Tienda</h4><ul><li><a href="carros2.html">Carros Usados</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+        <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+    </div></div>
+</footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+function filtrarCarros() {
+    const marca = document.getElementById('fil-marca').value;
+    const comb  = document.getElementById('fil-combustible').value;
+    const precio = document.getElementById('fil-precio').value;
+    const cards = document.querySelectorAll('#grid-carros1 .prod-card');
+    let visibles = 0;
+    cards.forEach(card => {
+        let ok = true;
+        if (marca && card.dataset.marca !== marca) ok = false;
+        if (comb  && card.dataset.combustible !== comb) ok = false;
+        if (precio) {
+            const p = parseInt(card.dataset.precio);
+            if (precio === '0-60' && p > 60000000) ok = false;
+            if (precio === '60-100' && (p < 60000000 || p > 100000000)) ok = false;
+            if (precio === '100-200' && (p < 100000000 || p > 200000000)) ok = false;
+            if (precio === '200+' && p < 200000000) ok = false;
+        }
+        card.style.display = ok ? 'flex' : 'none';
+        if (ok) visibles++;
+    });
+    document.getElementById('no-resultados').style.display = visibles === 0 ? 'block' : 'none';
+}
+function limpiarFiltros() {
+    document.getElementById('fil-marca').value = '';
+    document.getElementById('fil-combustible').value = '';
+    document.getElementById('fil-precio').value = '';
+    filtrarCarros();
+}
+</script>
+</body>
+</html>

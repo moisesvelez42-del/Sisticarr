@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carros Usados - SistiCarr S.A.S</title>
+    <meta name="description" content="Carros usados y en buen estado verificados por SistiCarr. Historial completo y garantía.">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<header>
+    <div class="logo-container"><a href="../index.html"><img src="../assets/images/logo.png" alt="SistiCarr S.A.S"></a></div>
+    <div class="search-container"><input type="text" placeholder="Buscar Producto"><button><img src="../assets/images/magnify.svg" alt="Buscar"></button></div>
+    <div class="language-selector"><select><option>ES</option><option>EN</option><option>FR</option></select></div>
+    <a href="lista-deseos.html" class="wish-btn"><span id="wish">Lista de deseos (0)</span><img class="imalist" src="../assets/images/wish.svg" alt="ListaDeseo" width="20" height="20"></a>
+    <a href="carrito.html" class="cart-btn"><span id="cartcheck">Carrito de compras(0)</span><img src="../assets/images/cart-check.svg" alt="CarritoCom" width="20" height="20"></a>
+    <a href="configuracion.html" class="account-btn" title="Mi cuenta">
+        <span>Configuracion</span>
+        <img src="../assets/images/account.svg" alt="MiCuenta" width="20" height="20">
+    </a>
+</header>
+<nav class="navbar">
+    <div class="navegacion">
+        <a class="serv" href="#" id="menu-toggle"><img src="../assets/images/server.svg" alt="" width="20" height="20"> Todo</a>
+        <a href="ofertas.html">Ofertas</a><a href="carros1.html">Carro 1</a><a href="carros2.html">Carro 2</a>
+        <a href="pinturas.html">Pintura</a><a href="repuestos.html">Repuestos</a><a href="noticias.html">Noticias</a>
+    </div>
+    <div class="Contact">
+        <a href="#"><i class="fa-solid fa-headset"></i></a><a href="#"><i class="fa-solid fa-user-check"></i></a>
+        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</nav>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<aside id="sidebar" class="sidebar">
+    <button id="close-btn">&times;</button>
+    <nav><h2>Hola Cliente</h2><a href="#">Marca de Carros</a><a href="#">Modelo</a><a href="#">Año</a><a href="#">Kilometraje</a><a href="#">Precio</a><p>Contáctanos:</p><ul><li>sisticar@gmail.com</li><li>320 258 2459</li></ul></nav>
+</aside>
+
+<div class="hero-banner">
+    <h1>🚗 Carros Usados y en Buen Estado</h1>
+    <p>Todos nuestros vehículos son verificados, con historial de mantenimiento completo.</p>
+</div>
+
+<main class="page-section">
+    <div class="filter-bar">
+        <select id="fil2-tipo" onchange="filtrar2()">
+            <option value="">Tipo de vehículo</option>
+            <option>Sedán</option><option>SUV</option><option>Deportivo</option><option>Hatchback</option><option>Pickup</option>
+        </select>
+        <select id="fil2-año" onchange="filtrar2()">
+            <option value="">Año</option>
+            <option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option>
+        </select>
+        <select id="fil2-precio" onchange="filtrar2()">
+            <option value="">Precio</option>
+            <option value="0-40">Hasta $40M</option>
+            <option value="40-70">$40M - $70M</option>
+            <option value="70-120">$70M - $120M</option>
+            <option value="120+">Más de $120M</option>
+        </select>
+        <button class="btn-filter" onclick="limpiar2()">Limpiar</button>
+    </div>
+
+    <h2 class="section-title">Vehículos Usados Disponibles</h2>
+    <div class="product-grid" id="grid-carros2">
+
+        <!-- Usado 1 -->
+        <a href="detalle.html?id=car2-001&tipo=carro_usado" class="prod-card" data-tipo="Sedán" data-año="2021" data-precio="45000000">
+            <div class="offer-img"><img src="../assets/images/carusados/Gli.png" alt="Gli"><span class="card-badge"><span class="badge badge-used">Usado</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Toyota Corolla Gli 2021</div>
+                <div class="card-subtitle">Sedán · 28.400 km · Gris Titanio · Único dueño · Estado: Excelente</div>
+                <div class="card-price">
+                    <span class="price-current">$45.000.000</span>
+                    <span class="price-original">Valor de mercado: $52.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-001',nombre:'Toyota Corolla Gli 2021',precio:45000000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+        <!-- Usado 2 -->
+        <a href="detalle.html?id=car2-002&tipo=carro_usado" class="prod-card" data-tipo="Hatchback" data-año="2020" data-precio="32500000">
+            <div class="offer-img"><img src="../assets/images/carusados/Onix.png" alt="Onix"><span class="card-badge"><span class="badge badge-used">Usado</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Chevrolet Onix LTZ 2020</div>
+                <div class="card-subtitle">Hatchback · 51.200 km · Rojo Flama · 2 dueños · Estado: Muy bueno</div>
+                <div class="card-price">
+                    <span class="price-current">$32.500.000</span>
+                    <span class="price-original">Valor de mercado: $38.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-002',nombre:'Chevrolet Onix LTZ 2020',precio:32500000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+        <!-- Usado 3 -->
+        <a href="detalle.html?id=car2-003&tipo=carro_usado" class="prod-card" data-tipo="SUV" data-año="2020" data-precio="62700000">
+            <div class="offer-img"><img src="../assets/images/carusados/Duster.png" alt="Duster"><span class="card-badge"><span class="badge badge-hot">Oferta</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Renault Duster Intens 4x4 2020</div>
+                <div class="card-subtitle">SUV 4x4 · 45.000 km · Azul Cosmos · Única dueña · Revisión técnica al día</div>
+                <div class="card-price">
+                    <span class="price-current">$62.700.000</span>
+                    <span class="price-original">Originalmente: $71.250.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-003',nombre:'Renault Duster Intens 4x4 2020',precio:62700000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+        <!-- Usado 4 -->
+        <a href="detalle.html?id=car2-004&tipo=carro_usado" class="prod-card" data-tipo="Deportivo" data-año="2019" data-precio="98000000">
+            <div class="offer-img"><img src="../assets/images/carusados/Mustang.png" alt="Mustang"><span class="card-badge"><span class="badge badge-used">Usado</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Ford Mustang EcoBoost 2019</div>
+                <div class="card-subtitle">Deportivo · 62.500 km · Negro Onyx · 310 HP · Manual 6 vel. · Estado: Bueno</div>
+                <div class="card-price">
+                    <span class="price-current">$98.000.000</span>
+                    <span class="price-original">Valor de mercado: $115.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-004',nombre:'Ford Mustang EcoBoost 2019',precio:98000000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+        <!-- Usado 5 -->
+        <a href="detalle.html?id=car2-005&tipo=carro_usado" class="prod-card" data-tipo="SUV" data-año="2022" data-precio="115000000">
+            <div class="offer-img"><img src="../assets/images/carusados/Cx-5.png" alt="Cx-5"><span class="card-badge"><span class="badge badge-used">Usado</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Mazda CX-5 Signature 2022</div>
+                <div class="card-subtitle">SUV · 18.900 km · Azul Polaris · Único dueño · Cuero, sunroof, Bose, AWD</div>
+                <div class="card-price">
+                    <span class="price-current">$115.000.000</span>
+                    <span class="price-original">Valor de mercado: $132.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-005',nombre:'Mazda CX-5 Signature 2022',precio:115000000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+        <!-- Usado 6 -->
+        <a href="detalle.html?id=car2-006&tipo=carro_usado" class="prod-card" data-tipo="Pickup" data-año="2021" data-precio="135000000">
+            <div class="offer-img"><img src="../assets/images/carusados/Hilux.png" alt="Hilux"><span class="card-badge"><span class="badge badge-used">Usado</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Toyota Hilux 4x4 SRX 2021</div>
+                <div class="card-subtitle">Pickup 4x4 · 38.000 km · Blanco Perla · Diésel 2.8L · Doble cabina · A/C</div>
+                <div class="card-price">
+                    <span class="price-current">$135.000.000</span>
+                    <span class="price-original">Valor de mercado: $155.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-006',nombre:'Toyota Hilux 4x4 SRX 2021',precio:135000000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+        <!-- Usado 7 -->
+        <a href="detalle.html?id=car2-007&tipo=carro_usado" class="prod-card" data-tipo="Sedán" data-año="2018" data-precio="27000000">
+            <div class="offer-img"><img src="../assets/images/carusados/i20.png" alt="i20"><span class="card-badge"><span class="badge badge-used">Usado</span></span></div>
+            <div class="card-body">
+                <div class="card-title">Hyundai i20 Active 2018</div>
+                <div class="card-subtitle">Sedán compacto · 74.200 km · Gris Perla · 2 dueños · Ideal primer vehículo</div>
+                <div class="card-price">
+                    <span class="price-current">$27.000.000</span>
+                    <span class="price-original">Valor de mercado: $31.000.000</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="btn-detail">Ver Detalle</span>
+                <button class="btn-cart" onclick="event.preventDefault();addToCart({id:'car2-007',nombre:'Hyundai i20 Active 2018',precio:27000000,categoria:'Carros Usados'})">🛒 Apartar</button>
+            </div>
+        </a>
+
+    </div>
+    <p id="no-resultados2" style="display:none; text-align:center; color:#888; padding:40px; font-size:1.1rem;">Sin resultados. <a href="#" onclick="limpiar2();return false;" style="color:#e63946">Limpiar filtros</a></p>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-row">
+    <div class="footer-links"><h4>Compañia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Servicios</a></li></ul></div>
+    <div class="footer-links"><h4>Tienda</h4><ul><li><a href="carros1.html">Carros Nuevos</a></li><li><a href="ofertas.html">Ofertas</a></li></ul></div>
+    <div class="footer-links"><h4>Ayuda</h4><ul><li><a href="#">Preguntas</a></li><li><a href="#">Financiamiento</a></li></ul></div>
+    <div class="footer-links"><h4>Seguenos</h4><div class="redes-sociales"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+</div></div></footer>
+
+<script src="../assets/js/script.js"></script>
+<script>
+function filtrar2() {
+    const tipo  = document.getElementById('fil2-tipo').value;
+    const año   = document.getElementById('fil2-año').value;
+    const prec  = document.getElementById('fil2-precio').value;
+    const cards = document.querySelectorAll('#grid-carros2 .prod-card');
+    let vis = 0;
+    cards.forEach(c => {
+        let ok = true;
+        if (tipo && c.dataset.tipo !== tipo) ok = false;
+        if (año  && c.dataset.año  !== año)  ok = false;
+        if (prec) {
+            const p = parseInt(c.dataset.precio);
+            if (prec === '0-40'   && p > 40000000)  ok = false;
+            if (prec === '40-70'  && (p < 40000000  || p > 70000000))  ok = false;
+            if (prec === '70-120' && (p < 70000000  || p > 120000000)) ok = false;
+            if (prec === '120+'   && p < 120000000) ok = false;
+        }
+        c.style.display = ok ? 'flex' : 'none';
+        if (ok) vis++;
+    });
+    document.getElementById('no-resultados2').style.display = vis === 0 ? 'block' : 'none';
+}
+function limpiar2() {
+    ['fil2-tipo','fil2-año','fil2-precio'].forEach(id => document.getElementById(id).value = '');
+    filtrar2();
+}
+</script>
+</body>
+</html>
